@@ -410,7 +410,50 @@
     });
   }
 
-  function setupChatbot() {
+  function setupContactWidget() {
+    var mainToggle = document.getElementById('contact-widget-toggle');
+    var mainIcon = document.getElementById('contact-widget-icon');
+    var options = document.getElementById('contact-options');
+    var panel = document.getElementById('chatbot-panel');
+    var chatToggle = document.getElementById('chatbot-toggle');
+    var chatToggleIcon = document.getElementById('chatbot-toggle-icon');
+    if (!mainToggle || !options) return;
+
+    var widgetOpen = false;
+
+    function openWidget() {
+      widgetOpen = true;
+      options.classList.remove('hidden');
+      options.classList.add('flex');
+      mainToggle.setAttribute('aria-expanded', 'true');
+      mainIcon.textContent = 'close';
+    }
+    function closeWidget() {
+      widgetOpen = false;
+      options.classList.add('hidden');
+      options.classList.remove('flex');
+      mainToggle.setAttribute('aria-expanded', 'false');
+      mainIcon.textContent = 'chat_bubble';
+      if (panel) panel.classList.add('hidden');
+      if (chatToggle) chatToggle.setAttribute('aria-expanded', 'false');
+      if (chatToggleIcon) chatToggleIcon.textContent = 'auto_awesome';
+    }
+    // Called once the chat panel opens: the panel becomes the single
+    // visible surface, so the WhatsApp/AI row underneath it is hidden
+    // to avoid two overlapping "close" icons.
+    function hideOptionsRow() {
+      options.classList.add('hidden');
+      options.classList.remove('flex');
+    }
+
+    mainToggle.addEventListener('click', function () {
+      widgetOpen ? closeWidget() : openWidget();
+    });
+
+    return { closeWidget: closeWidget, hideOptionsRow: hideOptionsRow };
+  }
+
+  function setupChatbot(contactWidget) {
     var toggle = document.getElementById('chatbot-toggle');
     var toggleIcon = document.getElementById('chatbot-toggle-icon');
     var panel = document.getElementById('chatbot-panel');
@@ -423,13 +466,18 @@
     function open() {
       panel.classList.remove('hidden');
       toggle.setAttribute('aria-expanded', 'true');
-      toggleIcon.textContent = 'close';
+      if (toggleIcon) toggleIcon.textContent = 'close';
+      if (contactWidget) contactWidget.hideOptionsRow();
       if (textarea) textarea.focus();
     }
     function close() {
-      panel.classList.add('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggleIcon.textContent = 'chat_bubble';
+      if (contactWidget) {
+        contactWidget.closeWidget();
+      } else {
+        panel.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+        if (toggleIcon) toggleIcon.textContent = 'auto_awesome';
+      }
     }
 
     toggle.addEventListener('click', function () {
@@ -473,7 +521,7 @@
     setupNav();
     setupFilters();
     setupModal();
-    setupChatbot();
+    setupChatbot(setupContactWidget());
 
     // Ré-applique le reveal / compteurs aux éléments injectés par HTMX (filtres projets)
     document.body.addEventListener('htmx:afterSettle', function (event) {
