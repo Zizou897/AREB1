@@ -10,3 +10,4 @@ gunicorn
 playwright
 imageio-ffmpeg
 google-genai
+requests

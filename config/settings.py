@@ -152,6 +152,10 @@ EMAIL_BACKEND = (
 )
 CONTACT_RECEIVER_EMAIL = config('CONTACT_RECEIVER_EMAIL', default=EMAIL_HOST_USER)
 
+# Notification Telegram (en plus de l'email) — bot créé via @BotFather
+TELEGRAM_BOT_TOKEN = config('TELEGRAM_BOT_TOKEN', default='')
+TELEGRAM_CHAT_ID = config('TELEGRAM_CHAT_ID', default='')
+
 # Chatbot IA (Google Gemini) — clé sur aistudio.google.com/apikey
 GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
 
