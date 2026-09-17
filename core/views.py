@@ -35,8 +35,7 @@ def home(request):
         'skills_video': skills_video,
         'testimonials': Testimonial.objects.all(),
         'contact_form': ContactForm(),
-        'flagship_video': showcase_videos[0] if showcase_videos else None,
-        'spotlight_videos': showcase_videos[1:],
+        'showcase_videos': showcase_videos,
     }
     return render(request, 'pages/home.html', context)
 
