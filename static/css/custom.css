@@ -171,6 +171,115 @@ h1, h2, h3, h4 {
   transform: scale(1.025);
 }
 
+/* ---------- Stack Identity Cards — per-category accent ---------- */
+.stack-card::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  right: -12%;
+  width: 55%;
+  height: 55%;
+  background: radial-gradient(circle, var(--stack-glow) 0%, transparent 72%);
+  filter: blur(36px);
+  opacity: 0.75;
+  transition: opacity 450ms var(--ease-out-expo);
+  pointer-events: none;
+}
+.stack-card:hover::before {
+  opacity: 1;
+}
+.stack-card:hover {
+  border-color: var(--stack-border-hover);
+}
+.stack-icon-chip,
+.stack-tag {
+  background: var(--stack-chip-bg);
+  color: var(--stack-accent);
+}
+.stack-icon-chip {
+  transition: background-color 300ms, color 300ms;
+}
+
+.stack-card--gold {
+  --stack-accent: #fbbf24;
+  --stack-glow: rgba(251, 191, 36, 0.18);
+  --stack-chip-bg: rgba(251, 191, 36, 0.12);
+  --stack-border-hover: rgba(251, 191, 36, 0.35);
+}
+.stack-card--coral {
+  --stack-accent: #fb7185;
+  --stack-glow: rgba(251, 113, 133, 0.18);
+  --stack-chip-bg: rgba(251, 113, 133, 0.12);
+  --stack-border-hover: rgba(251, 113, 133, 0.35);
+}
+.stack-card--lime {
+  --stack-accent: #a3e635;
+  --stack-glow: rgba(163, 230, 53, 0.16);
+  --stack-chip-bg: rgba(163, 230, 53, 0.12);
+  --stack-border-hover: rgba(163, 230, 53, 0.35);
+}
+.stack-card--slate {
+  --stack-accent: #94a3b8;
+  --stack-glow: rgba(148, 163, 184, 0.16);
+  --stack-chip-bg: rgba(148, 163, 184, 0.10);
+  --stack-border-hover: rgba(148, 163, 184, 0.30);
+}
+
+/* ---------- Fixed 3D Ambient Logo (AR mark) ---------- */
+.ar-bg-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1600px;
+}
+.ar-bg-3d::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 1100px);
+  height: min(90vw, 1100px);
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, transparent 55%),
+    radial-gradient(circle at 60% 55%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
+  filter: blur(20px);
+}
+.ar-bg-3d__tilt {
+  position: relative;
+  width: min(62vw, 760px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ar-bg-3d__stage {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: ar-3d-float 18s ease-in-out infinite;
+}
+.ar-bg-3d__mark {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.16;
+  filter:
+    drop-shadow(0 30px 70px rgba(139, 92, 246, 0.22))
+    drop-shadow(0 -24px 60px rgba(34, 211, 238, 0.18));
+}
+@keyframes ar-3d-float {
+  0%, 100% { transform: rotateX(9deg) rotateY(-16deg) rotateZ(0deg) translateZ(0); }
+  50% { transform: rotateX(-7deg) rotateY(15deg) rotateZ(1.5deg) translateZ(30px); }
+}
+@media (max-width: 640px) {
+  .ar-bg-3d__tilt { width: min(85vw, 560px); }
+}
+
 /* Curseur clignotant — animation de saisie de code */
 .typewriter-cursor {
   display: inline-block;
@@ -393,9 +502,11 @@ input:focus, textarea:focus, select:focus {
   .revealed { transition: none; }
   .bento-card, .bento-card .bento-bg-img, .btn-studio-primary, .btn-studio-secondary { transition: none; }
   .bento-card:hover .bento-bg-img { transform: none; }
+  .stack-card::before { transition: none; }
   .modal-backdrop, .modal-panel { animation: none; }
   #projects-grid.htmx-settling { animation: none; }
   .kanban-card { transform: none !important; }
+  .ar-bg-3d__stage { animation: none; transform: rotateX(6deg) rotateY(-10deg); }
 }
 
 

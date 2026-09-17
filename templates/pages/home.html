@@ -195,34 +195,62 @@
       </div>
     </div>
 
-    <!-- Asymmetric Tech Stack Bento -->
+    <!-- Tech Stack Bento — grouped by role, primary vs. also-fluent -->
     <div class="mt-12 mb-16" data-reveal data-stagger="1">
       <div class="flex items-center gap-3 mb-6">
         <span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant/80">{{ t.web_dev.stack_title }}</span>
         <div class="flex-1 h-px bg-white/10"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">
-        
-        <!-- Module: Django -->
-        <div class="lg:col-span-5 bento-card p-8 flex flex-col justify-between group min-h-[300px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+
+        <!-- Module: Backend (Django · FastAPI · Flask) -->
+        <div class="lg:col-span-6 bento-card stack-card stack-card--gold p-8 flex flex-col justify-between group min-h-[300px]">
           <div class="flex justify-between items-start mb-6">
-            <span class="badge-mono bg-white/10 text-white">Backend Framework</span>
-            <span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">memory</span>
+            <span class="badge-mono stack-tag">Backend Framework</span>
+            <span class="stack-icon-chip flex h-10 w-10 items-center justify-center rounded-full">
+              <span class="material-symbols-outlined text-[20px]">memory</span>
+            </span>
           </div>
           <div>
             <h3 class="font-headline font-semibold text-2xl tracking-tight text-white mb-2">Django</h3>
             <p class="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
               {{ t.web_dev.django_desc }}
             </p>
+            <div class="mt-5 pt-4 border-t border-white/5 flex items-center gap-2 font-mono text-[11px] text-on-surface-variant/70">
+              <span class="text-on-surface-variant/50">//</span>
+              <span>{{ t.web_dev.also_fluent }} FastAPI, Flask</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module: Frontend (Tailwind · Bootstrap · React) -->
+        <div class="lg:col-span-6 bento-card stack-card stack-card--coral p-8 flex flex-col justify-between group min-h-[300px]">
+          <div class="flex justify-between items-start mb-6">
+            <span class="badge-mono stack-tag">{{ t.web_dev.tailwind_badge }}</span>
+            <span class="stack-icon-chip flex h-10 w-10 items-center justify-center rounded-full">
+              <span class="material-symbols-outlined text-[20px]">palette</span>
+            </span>
+          </div>
+          <div>
+            <h3 class="font-headline font-semibold text-2xl tracking-tight text-white mb-2">Tailwind CSS</h3>
+            <p class="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              {{ t.web_dev.tailwind_desc }}
+            </p>
+            <div class="mt-5 pt-4 border-t border-white/5 flex items-center gap-2 font-mono text-[11px] text-on-surface-variant/70">
+              <span class="text-on-surface-variant/50">//</span>
+              <span>{{ t.web_dev.also_fluent }} Bootstrap, React</span>
+            </div>
           </div>
         </div>
 
         <!-- Module: HTMX -->
-        <div class="lg:col-span-4 bento-card p-8 flex flex-col justify-between group min-h-[300px]">
+        <div class="lg:col-span-7 bento-card stack-card stack-card--lime p-8 flex flex-col justify-between group min-h-[220px]">
           <div class="flex justify-between items-start mb-6">
-            <span class="badge-mono bg-white/10 text-white">Frontend Reactivity</span>
-            <span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">bolt</span>
+            <span class="badge-mono stack-tag">Frontend Reactivity</span>
+            <span class="stack-icon-chip flex h-10 w-10 items-center justify-center rounded-full">
+              <span class="material-symbols-outlined text-[20px]">bolt</span>
+            </span>
           </div>
           <div>
             <h3 class="font-headline font-semibold text-2xl tracking-tight text-white mb-2">HTMX</h3>
@@ -232,22 +260,20 @@
           </div>
         </div>
 
-        <!-- Module: Tailwind & Databases -->
-        <div class="lg:col-span-3 flex flex-col gap-5">
-          <div class="flex-1 bento-card p-6 flex flex-col justify-between group">
-            <div class="flex justify-between items-start mb-3">
-              <span class="badge-mono text-[10px]">{{ t.web_dev.tailwind_badge }}</span>
-              <span class="material-symbols-outlined text-white/40 group-hover:text-white text-[18px]">palette</span>
-            </div>
-            <h3 class="font-headline font-semibold text-lg text-white">TailwindCSS</h3>
+        <!-- Module: Data (PostgreSQL · MySQL) -->
+        <div class="lg:col-span-5 bento-card stack-card stack-card--slate p-8 flex flex-col justify-between group min-h-[220px]">
+          <div class="flex justify-between items-start mb-6">
+            <span class="badge-mono stack-tag">{{ t.web_dev.db_badge }}</span>
+            <span class="stack-icon-chip flex h-10 w-10 items-center justify-center rounded-full">
+              <span class="material-symbols-outlined text-[20px]">database</span>
+            </span>
           </div>
-
-          <div class="flex-1 bento-card p-6 flex flex-col justify-between group">
-            <div class="flex justify-between items-start mb-3">
-              <span class="badge-mono text-[10px]">{{ t.web_dev.db_badge }}</span>
-              <span class="material-symbols-outlined text-white/40 group-hover:text-white text-[18px]">database</span>
+          <div>
+            <h3 class="font-headline font-semibold text-2xl tracking-tight text-white mb-2">PostgreSQL</h3>
+            <div class="flex items-center gap-2 font-mono text-[11px] text-on-surface-variant/70">
+              <span class="text-on-surface-variant/50">//</span>
+              <span>{{ t.web_dev.also_fluent }} MySQL</span>
             </div>
-            <h3 class="font-headline font-semibold text-lg text-white">MySQL / PostgreSQL</h3>
           </div>
         </div>
 

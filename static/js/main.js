@@ -317,6 +317,36 @@
     });
   }
 
+  /* ---------- Fond 3D fixe (logo AR) : tilt souris + parallax scroll ---------- */
+
+  function setupAr3DBackground() {
+    var scene = document.getElementById('ar-bg-3d-tilt');
+    if (!scene || reducedMotion) return;
+
+    var hasMouse = window.matchMedia('(pointer: fine)').matches;
+    var targetTiltX = 0, targetTiltY = 0, curTiltX = 0, curTiltY = 0;
+    var targetShift = 0, curShift = 0;
+
+    if (hasMouse) {
+      window.addEventListener('mousemove', function (e) {
+        targetTiltY = (e.clientX / window.innerWidth - 0.5) * 18;
+        targetTiltX = (e.clientY / window.innerHeight - 0.5) * -14;
+      }, { passive: true });
+    }
+
+    window.addEventListener('scroll', function () {
+      targetShift = Math.min(window.scrollY * 0.04, 60);
+    }, { passive: true });
+
+    (function loop() {
+      curTiltX += (targetTiltX - curTiltX) * 0.05;
+      curTiltY += (targetTiltY - curTiltY) * 0.05;
+      curShift += (targetShift - curShift) * 0.05;
+      scene.style.transform = 'rotateX(' + curTiltX.toFixed(2) + 'deg) rotateY(' + curTiltY.toFixed(2) + 'deg) translateY(' + curShift.toFixed(1) + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
   /* ---------- Navigation : état scrolled + menu mobile + scrollspy ---------- */
 
   function setupNav() {
@@ -515,6 +545,7 @@
     setupReveals(document);
     setupCounters(document);
     setupMagnetic(document);
+    setupAr3DBackground();
     setupHeroParticles();
     setupAmbientVideos(document);
     setupCodeTypewriter(document);
