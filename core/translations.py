@@ -231,6 +231,11 @@ TRANSLATIONS = {
             'success_title': 'Message transmis avec succès',
             'success_subtitle': 'Merci pour votre prise de contact. Je vous répondrai sous 24h ouvrées.',
             'new_message': 'Envoyer un autre message',
+            'local_time': 'Heure locale',
+            'copy': 'Copier',
+            'copied': 'Copié',
+            'progress': 'champs remplis',
+            'globe_caption': 'Abidjan · 5,36° N · 4,01° O',
         },
         'footer': {
             'studio_desc': "Conception d'applications web robustes et production de contenus visuels cinématiques par IA.",
@@ -469,6 +474,11 @@ TRANSLATIONS = {
             'success_title': 'Inquiry successfully transmitted',
             'success_subtitle': 'Thank you for reaching out. I will get back to you within 24 business hours.',
             'new_message': 'Send another message',
+            'local_time': 'Local time',
+            'copy': 'Copy',
+            'copied': 'Copied',
+            'progress': 'fields filled',
+            'globe_caption': 'Abidjan · 5.36° N · 4.01° W',
         },
         'footer': {
             'studio_desc': 'Engineering resilient web software and producing high-end generative AI cinematic media.',

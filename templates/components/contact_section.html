@@ -1,0 +1,125 @@
+{% comment %}
+  Section Contact : titre géant, heure locale d'Abidjan en direct, globe en pointillés qui tourne
+  et marque Abidjan, canaux directs avec copie de l'email, formulaire HTMX avec jauge de remplissage.
+  Réf. 21st : Contact with Globe (scrollxui), Contact Page (Shaban), Contact Block 21 (uiable).
+  Tout fonctionne sans JS ; contact.js n'ajoute que le globe, l'horloge, la copie et la jauge.
+{% endcomment %}
+<section id="contact" class="contact-x scroll-mt-24 border-t border-white/5 py-20 lg:py-32 relative overflow-clip">
+  <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
+
+    <header class="contact-x__head">
+      <p class="contact-x__kicker"><span aria-hidden="true">//</span> {{ t.contact.kicker }}</p>
+      <h2 class="contact-x__title">{{ t.contact.title_1 }} <span>{{ t.contact.title_2 }}</span></h2>
+      <div class="contact-x__meta">
+        <p class="contact-x__subtitle">{{ t.contact.subtitle }}</p>
+        <p class="contact-x__clock" data-contact-clock-wrap hidden>
+          <span class="ar-hero__pulse {% if not site.available %}is-busy{% endif %}" aria-hidden="true"></span>
+          {{ t.contact.local_time }} · Abidjan
+          <time data-contact-clock>--:--</time>
+          <span class="contact-x__tz">GMT</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="contact-x__grid">
+
+      <!-- Colonne gauche : globe + canaux directs -->
+      <div class="contact-x__aside" data-reveal>
+        <div class="contact-x__globe bento-card">
+          <canvas data-contact-globe aria-hidden="true"></canvas>
+          <p class="contact-x__globe-cap">
+            <span class="contact-x__pin" aria-hidden="true"></span>
+            <span>{{ t.contact.globe_caption }}<br><small>{{ t.contact.location_sub }}</small></span>
+          </p>
+        </div>
+
+        <ul class="contact-x__channels">
+          {% if site.email %}
+          <li class="contact-x__channel">
+            <a href="mailto:{{ site.email }}" class="contact-x__link">
+              <span class="contact-x__icon material-symbols-outlined" aria-hidden="true">mail</span>
+              <span class="contact-x__text">
+                <span class="contact-x__label">{{ t.contact.email_lbl }}</span>
+                <span class="contact-x__value">{{ site.email }}</span>
+              </span>
+              <span class="contact-x__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
+            <button type="button" class="contact-x__copy" data-copy="{{ site.email }}"
+                    data-label="{{ t.contact.copy }}" data-done="{{ t.contact.copied }}" hidden>{{ t.contact.copy }}</button>
+          </li>
+          {% endif %}
+
+          {% if site.whatsapp %}
+          <li class="contact-x__channel">
+            <a href="https://wa.me/{{ site.whatsapp }}" rel="noopener" target="_blank" class="contact-x__link">
+              <span class="contact-x__icon contact-x__icon--wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.02 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.66.31-.23.25-.88.86-.88 2.09s.9 2.43 1.03 2.6c.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.12-.22-.19-.47-.31z"/></svg>
+              </span>
+              <span class="contact-x__text">
+                <span class="contact-x__label">{{ t.contact.whatsapp_lbl }}</span>
+                <span class="contact-x__value">+{{ site.whatsapp }}</span>
+              </span>
+              <span class="contact-x__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if site.telegram %}
+          <li class="contact-x__channel">
+            <a href="https://t.me/{{ site.telegram }}" rel="noopener" target="_blank" class="contact-x__link">
+              <span class="contact-x__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+              </span>
+              <span class="contact-x__text">
+                <span class="contact-x__label">{{ t.contact.telegram_lbl }}</span>
+                <span class="contact-x__value">@{{ site.telegram }}</span>
+              </span>
+              <span class="contact-x__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if site.linkedin %}
+          <li class="contact-x__channel">
+            <a href="{{ site.linkedin }}" rel="noopener" target="_blank" class="contact-x__link">
+              <span class="contact-x__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+              </span>
+              <span class="contact-x__text">
+                <span class="contact-x__label">{{ t.contact.linkedin_lbl }}</span>
+                <span class="contact-x__value">LinkedIn</span>
+              </span>
+              <span class="contact-x__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if site.github %}
+          <li class="contact-x__channel">
+            <a href="{{ site.github }}" rel="noopener" target="_blank" class="contact-x__link">
+              <span class="contact-x__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              </span>
+              <span class="contact-x__text">
+                <span class="contact-x__label">{{ t.contact.github_lbl }}</span>
+                <span class="contact-x__value">GitHub</span>
+              </span>
+              <span class="contact-x__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Colonne droite : formulaire HTMX + jauge de remplissage -->
+      <div class="contact-x__form bento-card" data-contact-card data-reveal data-stagger="1">
+        <div class="contact-x__progress" data-contact-progress hidden aria-hidden="true">
+          <span class="contact-x__bar"><i data-progress-bar></i></span>
+          <span><b data-progress-count>0</b>/3 {{ t.contact.progress }}</span>
+        </div>
+        {% include 'components/contact_form.html' %}
+      </div>
+
+    </div>
+  </div>
+</section>

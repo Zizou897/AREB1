@@ -1,0 +1,189 @@
+/* ============================================================
+   Contact — titre géant, horloge d'Abidjan, globe en pointillés,
+   canaux directs, formulaire avec jauge
+   (réf. 21st : Contact with Globe · scrollxui ; Contact Page · Shaban ;
+    Contact Block 21 · uiable)
+   ============================================================ */
+.contact-x {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 100%, rgba(34, 211, 238, 0.05), transparent 70%),
+    var(--surface-container-lowest);
+}
+
+/* ---------- En-tête ---------- */
+.contact-x__head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.contact-x__kicker { margin: 0 0 1rem; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
+.contact-x__kicker span { color: var(--cyan); }
+.contact-x__title {
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.contact-x__title span { color: transparent; -webkit-text-stroke: 1.5px rgba(245, 245, 247, 0.45); }
+.contact-x__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 1.75rem;
+}
+.contact-x__subtitle { margin: 0; max-width: 36rem; font-size: 1rem; line-height: 1.65; color: var(--ink-body); }
+.contact-x__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-body);
+}
+.contact-x__clock[hidden] { display: none; }
+.contact-x__clock time { color: var(--ink); font-variant-numeric: tabular-nums; }
+.contact-x__tz { color: var(--ink-mute); }
+
+/* ---------- Grille ---------- */
+.contact-x__grid { display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) {
+  .contact-x__grid { grid-template-columns: 5fr 7fr; gap: 2rem; align-items: start; }
+}
+.contact-x__aside { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ---------- Globe ---------- */
+.contact-x__globe {
+  position: relative;
+  padding: 1.25rem;
+  background: var(--surface-container);
+}
+.contact-x__globe canvas { display: block; width: 100%; aspect-ratio: 1.35 / 1; cursor: grab; touch-action: pan-y; }
+.contact-x__globe canvas:active { cursor: grabbing; }
+.contact-x__globe-cap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.contact-x__globe-cap small { font-size: 10px; letter-spacing: 0.04em; color: var(--ink-mute); }
+.contact-x__pin {
+  flex: none;
+  width: 8px; height: 8px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+}
+
+/* ---------- Canaux ---------- */
+.contact-x__channels { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.contact-x__channel { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.contact-x__link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  isolation: isolate;
+}
+.contact-x__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.035);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out-expo);
+}
+.contact-x__link:hover::before, .contact-x__link:focus-visible::before { transform: scaleX(1); }
+.contact-x__link:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.contact-x__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px; height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 20px;
+  transition: background 250ms, color 250ms, border-color 250ms;
+}
+.contact-x__icon svg { width: 19px; height: 19px; fill: currentColor; }
+.contact-x__link:hover .contact-x__icon { background: var(--ink); color: #131313; border-color: var(--ink); }
+.contact-x__link:hover .contact-x__icon--wa { background: #22c55e; color: #fff; border-color: #22c55e; }
+.contact-x__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.contact-x__label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.contact-x__value { overflow: hidden; font-size: 0.95rem; font-weight: 500; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.contact-x__arrow {
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--ink-mute);
+  transition: transform 350ms var(--ease-out-expo), color 250ms;
+}
+.contact-x__link:hover .contact-x__arrow { color: var(--ink); transform: translate(3px, -3px); }
+.contact-x__copy {
+  flex: none;
+  min-height: 34px;
+  margin-right: 0.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-body);
+  transition: background 200ms, color 200ms, border-color 200ms;
+}
+.contact-x__copy:hover { background: var(--ink); color: #131313; border-color: var(--ink); }
+.contact-x__copy.is-done { border-color: #34d399; color: #34d399; background: rgba(52, 211, 153, 0.08); }
+
+/* ---------- Formulaire ---------- */
+.contact-x__form { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface-container); }
+.contact-x__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.contact-x__progress[hidden] { display: none; }
+.contact-x__progress b { color: var(--ink); font-weight: 500; }
+.contact-x__bar { position: relative; flex: 1; height: 2px; overflow: hidden; border-radius: 2px; background: var(--line-strong); }
+.contact-x__bar i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-x__link::before, .contact-x__arrow, .contact-x__bar i { transition: none; }
+}
