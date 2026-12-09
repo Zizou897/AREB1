@@ -1,0 +1,401 @@
+/* ============================================================
+   Sections éditoriales : Projets (en-tête), Compétences, Studio IA, Témoignages.
+   Gabarit commun (x-*) aligné sur Services et Contact.
+   ============================================================ */
+
+/* ---------- Gabarit d'en-tête commun ---------- */
+.prj__head, .stk__head, .std__head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.x-kicker { margin: 0 0 1rem; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
+.x-kicker span { color: var(--cyan); }
+.x-title {
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* Titres longs : même graisse, corps réduit pour tenir sur deux ou trois lignes */
+.x-title--long { font-size: clamp(2.4rem, 6.4vw, 6rem); line-height: 0.95; letter-spacing: -0.045em; }
+.x-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(245, 245, 247, 0.45); }
+.x-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-top: 1.75rem;
+}
+.x-subtitle { margin: 0; max-width: 38rem; font-size: 1rem; line-height: 1.65; color: var(--ink-body); }
+.x-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-body);
+}
+.x-pill__dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+.x-pill__dot--ai { background: linear-gradient(135deg, var(--violet), var(--cyan)); }
+.x-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  transition: background-color 200ms, color 200ms, border-color 200ms;
+}
+.x-link .material-symbols-outlined { font-size: 16px; transition: transform 200ms; }
+.x-link:hover { background: var(--ink); color: #0e0e0e; border-color: var(--ink); }
+.x-link:hover .material-symbols-outlined { transform: translateX(3px); }
+
+/* ---------- Lignes numérotées (réf. Services List · Balick) ---------- */
+.x-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.x-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: 1.4rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+.x-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.03);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.x-row:hover::before { transform: scaleY(1); }
+.x-row__num { grid-row: span 2; padding-top: 0.2rem; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
+.x-row__title { margin: 0; font-family: "Geist", sans-serif; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); }
+.x-row__desc { margin: 0; font-size: 0.9rem; line-height: 1.65; color: var(--ink-body); }
+@media (min-width: 768px) {
+  .x-row { grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr); align-items: baseline; }
+  .x-row__num { grid-row: auto; padding-top: 0; }
+}
+
+/* ---------- Nuage de puces ---------- */
+.x-cloud { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.x-cloud__label { margin: 0 0 0.9rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+.x-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.x-chips li {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 200ms, background-color 200ms;
+}
+.x-chips li:hover { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.05); }
+.x-chips li span { margin-left: 0.25rem; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--ink-mute); }
+
+/* ---------- Bandeau (Projets → pipeline IA) ---------- */
+.x-band {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse 55% 70% at 0% 0%, rgba(139, 92, 246, 0.09), transparent 70%),
+    var(--surface-container-lowest);
+}
+@media (min-width: 1024px) { .x-band { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; } }
+.x-band__badge { margin: 0 0 0.6rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink); }
+.x-band__badge span { color: var(--ink-mute); }
+.x-band__title { margin: 0; font-family: "Geist", sans-serif; font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.x-band__accent { color: #c4b5fd; }
+.x-band__desc { margin: 0.75rem 0 0; font-size: 0.95rem; line-height: 1.65; color: var(--ink-body); }
+
+/* ============================================================
+   Compétences : architecture en faisceaux
+   (réf. Animated Beam Integration · Syed ; Animated Beam · HonestUI)
+   ============================================================ */
+.stk { background: var(--surface-container-lowest); }
+.stk-arch {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse 45% 60% at 50% 45%, rgba(139, 92, 246, 0.07), transparent 70%),
+    var(--surface-container);
+}
+.stk-arch__label { margin: 0 0 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+
+.stk-arch__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.stk-arch__col, .stk-arch__hub { display: contents; }
+.stk-arch__beams { display: none; }
+
+@media (min-width: 768px) {
+  .stk-arch__stage {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 clamp(3rem, 10vw, 9rem);
+    min-height: 19rem;
+    padding: 1rem 0 1.5rem;
+  }
+  .stk-arch__col { display: flex; flex-direction: column; align-items: flex-start; gap: 2.75rem; position: relative; z-index: 1; }
+  .stk-arch__col:last-child { align-items: flex-end; }
+  .stk-arch__hub { display: flex; justify-content: center; position: relative; z-index: 1; }
+  .stk-arch__beams { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+}
+
+.stk-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.9rem;
+  background: var(--surface-container-lowest);
+  color: var(--ink-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms, color 200ms, background-color 200ms, box-shadow 250ms;
+}
+@media (min-width: 768px) { .stk-node { width: auto; min-width: 13rem; } }
+.stk-node .material-symbols-outlined { font-size: 20px; color: var(--ink-mute); transition: color 200ms; }
+.stk-node__name { font-family: "Geist", sans-serif; font-weight: 600; font-size: 0.95rem; color: inherit; }
+.stk-node__name small { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 10.5px; color: var(--ink-mute); }
+.stk-node:hover { border-color: rgba(255, 255, 255, 0.32); color: var(--ink); }
+.stk-node:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.stk-node.is-active {
+  border-color: rgba(196, 181, 253, 0.55);
+  color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.10), 0 0 32px rgba(139, 92, 246, 0.18);
+}
+.stk-node.is-active .material-symbols-outlined { color: #c4b5fd; }
+
+.stk-node--hub { grid-column: 1 / -1; justify-content: center; }
+@media (min-width: 768px) {
+  .stk-node--hub {
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    width: 9.5rem;
+    height: 9.5rem;
+    border-radius: 1.75rem;
+    justify-content: center;
+  }
+  .stk-node--hub .material-symbols-outlined { font-size: 34px; }
+  .stk-node--hub .stk-node__name { font-size: 1.15rem; }
+}
+
+/* Faisceaux : trait de base + lueur qui parcourt le chemin */
+.stk-beam-base { fill: none; stroke: rgba(255, 255, 255, 0.10); stroke-width: 1.25; }
+.stk-beam-glow {
+  fill: none;
+  stroke: url(#stk-beam-grad);
+  stroke-width: 2;
+  stroke-linecap: round;
+  /* pathLength=100 côté SVG : même rythme quelle que soit la longueur du faisceau */
+  stroke-dasharray: 22 100;
+  animation: stk-beam 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  opacity: 0.55;
+  transition: opacity 250ms, stroke-width 250ms;
+}
+.stk-beam-glow.is-reverse { animation-direction: reverse; }
+.stk-beam-glow.is-hot { stroke-width: 2.75; opacity: 1; }
+@keyframes stk-beam { from { stroke-dashoffset: 22; } to { stroke-dashoffset: -100; } }
+
+.stk-arch__panels { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: grid; gap: 1.5rem; }
+.stk-arch[data-js] .stk-arch__panels { display: block; }
+.stk-arch[data-js] .stk-panel { display: none; }
+.stk-arch[data-js] .stk-panel.is-active { display: block; animation: stk-in 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes stk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.stk-panel__tag { margin: 0 0 0.5rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+.stk-panel__title { margin: 0; font-family: "Geist", sans-serif; font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.02em; color: var(--ink); }
+.stk-panel__desc { margin: 0.6rem 0 0; max-width: 46rem; font-size: 0.95rem; line-height: 1.7; color: var(--ink-body); }
+.stk-panel__also { margin: 0.9rem 0 0; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+
+.stk-caps { display: grid; gap: 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
+@media (min-width: 1024px) {
+  .stk-caps { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; }
+  .stk-caps__intro { position: sticky; top: 8rem; align-self: start; }
+}
+.stk-caps__title { margin: 0; font-family: "Geist", sans-serif; font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.25rem); letter-spacing: -0.03em; color: var(--ink); }
+.stk-caps__desc { margin: 0.8rem 0 0; font-size: 0.92rem; line-height: 1.7; color: var(--ink-body); }
+
+/* ============================================================
+   Studio IA : vignettes vidéo (réf. Video Thumbnail Player · Ravi Katiyar)
+   ============================================================ */
+.std__hint { margin: -1.5rem 0 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+.std__hint[hidden] { display: none; }
+.std-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .std-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.std-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #000;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+}
+.std-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.std-card__poster, .std-card__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms;
+}
+.std-card__video { opacity: 0; }
+.std-card.is-playing .std-card__video, .std-card__video[src]:not([data-src]) { opacity: 1; }
+.std-card:hover .std-card__poster, .std-card:hover .std-card__video { transform: scale(1.04); }
+.std-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 14, 14, 0.92), rgba(14, 14, 14, 0.15) 45%, rgba(14, 14, 14, 0.35));
+}
+.std-card__hud {
+  position: absolute;
+  z-index: 1;
+  top: 1rem; left: 1.1rem; right: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.std-card__rec { display: inline-flex; align-items: center; gap: 0.45rem; }
+.std-card__rec > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); transition: background-color 200ms; }
+.std-card.is-playing .std-card__rec > span:first-child { background: #f43f5e; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2); }
+.std-card__tc { font-variant-numeric: tabular-nums; }
+
+.std-card__play {
+  position: absolute;
+  z-index: 1;
+  top: 50%; left: 50%;
+  display: grid;
+  place-items: center;
+  width: 4.5rem; height: 4.5rem;
+  margin: -2.25rem 0 0 -2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(14, 14, 14, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms;
+}
+.std-card__play .material-symbols-outlined { font-size: 30px; margin-left: 3px; }
+.std-card.is-playing .std-card__play { opacity: 0; transform: scale(0.8); }
+.std-card:hover .std-card__play { transform: scale(1.08); }
+
+.std-card__meta {
+  position: absolute;
+  z-index: 1;
+  left: 1.25rem; right: 1.25rem; bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.std-card__sector {
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: #fff;
+  background: rgba(14, 14, 14, 0.35);
+}
+.std-card__title { font-family: "Geist", sans-serif; font-weight: 600; font-size: clamp(1.25rem, 2.4vw, 1.75rem); letter-spacing: -0.02em; color: #fff; }
+.std-card__stack { font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(255, 255, 255, 0.7); }
+
+/* ============================================================
+   Témoignages : une voix à la fois
+   (réf. Single Voice Spotlight · Oliver ; Centered Testimonial · Shaban)
+   ============================================================ */
+.tst { margin-top: clamp(4rem, 8vw, 6rem); padding-top: clamp(3rem, 6vw, 4rem); border-top: 1px solid var(--line); }
+.tst__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin-bottom: 3.75rem; }
+.tst__title { margin: 0; max-width: 40rem; font-family: "Geist", sans-serif; font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+.tst__nav { display: inline-flex; align-items: center; gap: 0.9rem; }
+.tst__nav[hidden] { display: none; }
+.tst__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background-color 200ms, color 200ms, border-color 200ms;
+}
+.tst__btn .material-symbols-outlined { font-size: 18px; }
+.tst__btn:hover { background: var(--ink); color: #0e0e0e; border-color: var(--ink); }
+.tst__btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.tst__count { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+.tst__count span { color: var(--ink); }
+
+.tst__stage { display: grid; gap: 2.5rem; }
+.tst[data-js] .tst__stage { gap: 0; }
+.tst[data-js] .tst-quote { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 500ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 600ms; }
+.tst[data-js] .tst-quote.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 500ms 120ms, transform 600ms 120ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+
+.tst-quote { position: relative; margin: 0; padding-left: clamp(0rem, 4vw, 3.5rem); }
+.tst-quote__mark {
+  position: absolute;
+  left: 0; top: -0.35em;
+  font-family: "Geist", sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 639px) { .tst-quote__mark { position: static; display: block; height: 0.55em; } }
+.tst-quote__text {
+  margin: 0;
+  max-width: 58rem;
+  font-family: "Geist", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.tst-quote__who { display: flex; align-items: center; gap: 0.9rem; margin-top: 2rem; padding-top: 1.5rem; max-width: 58rem; border-top: 1px solid var(--line); }
+.tst-quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); filter: grayscale(1); }
+.tst-quote__avatar--initials { display: grid; place-items: center; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, 0.06); filter: none; }
+.tst-quote__name { display: block; font-family: "Geist", sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+.tst-quote__role { display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+
+.tst__bar { margin: 2rem 0 0 clamp(0rem, 4vw, 3.5rem); max-width: 58rem; height: 2px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+.tst__bar[hidden] { display: none; }
+.tst__bar span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+.tst__empty { margin: 0; padding: 3rem 1rem; border: 1px dashed var(--line-strong); border-radius: 1rem; text-align: center; color: var(--ink-body); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stk-beam-glow { animation: none; stroke-dasharray: none; opacity: 0.35; }
+  .std-card__poster, .std-card__video, .tst[data-js] .tst-quote, .tst[data-js] .tst-quote.is-active { transition: none; }
+}

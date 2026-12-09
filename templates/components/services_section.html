@@ -1,0 +1,119 @@
+{% load static %}
+{% comment %}
+  Services — couches collantes éditoriales avec mini-interface vivante par service.
+  Réf. 21st : Sticky Services Stack (Syed) pour la pile numérotée et l'atténuation en profondeur ;
+  Feature UI Row (Sajad Entesari) pour l'interface qui s'anime à côté du texte ;
+  Services List (Théo Balick) pour les livrables en puces et la flèche d'action.
+{% endcomment %}
+<section id="services" class="svc scroll-mt-24 py-20 lg:py-32 border-t border-white/5 relative overflow-clip">
+  <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
+
+    <header class="svc__head" data-reveal>
+      <p class="svc__kicker"><span>//</span> {{ t.services.kicker }}</p>
+      <h2 class="svc__title">{{ t.services.title_1 }} <span class="svc__outline">{{ t.services.title_2 }}</span></h2>
+      <p class="svc__subtitle">{{ t.services.subtitle }}</p>
+    </header>
+
+    <div class="services-deck svc__deck" data-stack-deck>
+
+      {# ---------- 01 · Développement web ---------- #}
+      <article class="bento-card svc-layer" aria-labelledby="svc-1-title">
+        <div class="svc-layer__index">
+          <span class="svc-layer__num" aria-hidden="true">01</span>
+          <span class="svc-layer__tag"><span class="svc-layer__dot"></span>{{ t.services.s1_tag }}</span>
+        </div>
+
+        <div class="svc-layer__body">
+          <h3 id="svc-1-title" class="svc-layer__title">{{ t.services.s1_title }}</h3>
+          <p class="svc-layer__desc">{{ t.services.s1_desc }}</p>
+          <p class="svc-layer__label">{{ t.services.deliverables }}</p>
+          <ul class="svc-layer__chips">
+            {% for item in t.services.s1_items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+          <a href="#contact" class="svc-layer__cta">{{ t.services.cta }} <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+        </div>
+
+        <figure class="svc-layer__visual svc-pipe" data-svc-pipeline>
+          <div class="svc-pipe__bar">
+            <span class="svc-pipe__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>{{ t.services.pipeline_title }}</span>
+          </div>
+          <ol class="svc-pipe__steps">
+            {% for cmd, label in t.services.pipeline_steps %}
+            <li class="svc-pipe__step is-done" data-step>
+              <span class="svc-pipe__icon" aria-hidden="true"></span>
+              <code>{{ cmd }}</code>
+              <span class="svc-pipe__what">{{ label }}</span>
+              <span class="svc-pipe__time" data-step-time></span>
+            </li>
+            {% endfor %}
+          </ol>
+          <div class="svc-pipe__status">
+            <span class="svc-pipe__live" data-pipe-live><span></span>{{ t.services.pipeline_done }}</span>
+            <span class="svc-pipe__stack">Django · HTMX · Tailwind · Gunicorn</span>
+          </div>
+          <figcaption class="svc-pipe__note">{{ t.services.pipeline_note }}</figcaption>
+        </figure>
+      </article>
+
+      {# ---------- 02 · Vidéo publicitaire IA ---------- #}
+      <article class="bento-card svc-layer svc-layer--ai" aria-labelledby="svc-2-title">
+        <div class="svc-layer__index">
+          <span class="svc-layer__num" aria-hidden="true">02</span>
+          <span class="svc-layer__tag"><span class="svc-layer__dot"></span>{{ t.services.s3_tag }}</span>
+        </div>
+
+        <div class="svc-layer__body">
+          <h3 id="svc-2-title" class="svc-layer__title">{{ t.services.s3_title }}</h3>
+          <p class="svc-layer__desc">{{ t.services.s3_desc }}</p>
+          <p class="svc-layer__label">{{ t.services.deliverables }}</p>
+          <ul class="svc-layer__chips">
+            {% for item in t.services.s3_items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+          <a href="#contact" class="svc-layer__cta">{{ t.services.cta }} <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+        </div>
+
+        <figure class="svc-layer__visual svc-reel" data-svc-reel>
+          <div class="svc-reel__screen">
+            <video src="{% static 'video/service_production_loop.mp4' %}"
+                   poster="{% static 'img/projects/service_production_poster.jpg' %}"
+                   autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <div class="svc-reel__hud" aria-hidden="true">
+              <span><span class="svc-reel__rec"></span>REC</span>
+              <span>4K · 24 FPS</span>
+            </div>
+          </div>
+          <figcaption class="svc-reel__timeline">
+            <span class="sr-only">{{ t.services.stage_label }}</span>
+            <span class="svc-reel__track" aria-hidden="true"><span class="svc-reel__fill" data-reel-fill></span></span>
+            <ol class="svc-reel__stages">
+              {% for stage in t.services.stages %}
+              <li data-reel-stage>{{ stage }}</li>
+              {% endfor %}
+            </ol>
+          </figcaption>
+        </figure>
+      </article>
+
+    </div>
+
+    {# ---------- Pack combo : web + IA ---------- #}
+    <div class="svc-combo" data-reveal>
+      <div class="svc-combo__eq" aria-hidden="true">
+        <span>{{ t.services.combo_plus }}</span>
+        <i>+</i>
+        <span>{{ t.services.combo_plus_2 }}</span>
+      </div>
+      <div class="svc-combo__copy">
+        <p class="svc-combo__badge">{{ t.services.combo_badge }} <span>· {{ t.services.combo_sub }}</span></p>
+        <h3 class="svc-combo__title">{{ t.services.combo_title }}</h3>
+        <p class="svc-combo__desc">{{ t.services.combo_desc }}</p>
+      </div>
+      <a href="#contact" class="btn-studio-primary text-xs py-4 px-8 shrink-0">
+        {{ t.services.combo_btn }}
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+      </a>
+    </div>
+
+  </div>
+</section>

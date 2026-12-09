@@ -1,0 +1,121 @@
+{% comment %}
+  Compétences web — l'architecture réelle de ce site en faisceaux animés autour de Django.
+  Réf. 21st : Animated Beam Integration (Syed) pour le hub central et ses satellites ;
+  Animated Beam (HonestUI) pour les faisceaux courbes parcourus par une lueur ;
+  Services List (Théo Balick) pour les capacités en lignes numérotées.
+{% endcomment %}
+<section id="competences" class="stk scroll-mt-24 py-20 lg:py-32 border-t border-white/5 relative overflow-clip">
+  <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
+
+    <header class="stk__head" data-reveal>
+      <p class="x-kicker"><span>//</span> {{ t.web_dev.kicker }}</p>
+      <h2 class="x-title x-title--long">{{ t.web_dev.title_1 }} <span class="x-outline">{{ t.web_dev.title_2 }}</span></h2>
+      <div class="x-meta">
+        <p class="x-subtitle">{{ t.web_dev.subtitle }}</p>
+        <span class="x-pill"><span class="x-pill__dot"></span>{{ t.web_dev.exp_badge }}</span>
+      </div>
+    </header>
+
+    {# ---------- Schéma d'architecture ---------- #}
+    <div class="stk-arch bento-card" data-stk-arch>
+      <p class="stk-arch__label">{{ t.web_dev.arch_label }}</p>
+
+      <div class="stk-arch__stage" data-stk-stage>
+        <svg class="stk-arch__beams" data-stk-beams aria-hidden="true">
+          <defs>
+            <linearGradient id="stk-beam-grad" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#c4b5fd"/>
+              <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="stk-arch__col">
+          <button type="button" class="stk-node" data-node="browser" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">web</span>
+            <span class="stk-node__name">{{ t.web_dev.node_browser }} <small>+ HTMX</small></span>
+          </button>
+          <button type="button" class="stk-node" data-node="tailwind" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+            <span class="stk-node__name">Tailwind CSS</span>
+          </button>
+        </div>
+
+        <div class="stk-arch__hub">
+          <button type="button" class="stk-node stk-node--hub is-active" data-node="django" aria-pressed="true">
+            <span class="material-symbols-outlined" aria-hidden="true">memory</span>
+            <span class="stk-node__name">Django</span>
+          </button>
+        </div>
+
+        <div class="stk-arch__col">
+          <button type="button" class="stk-node" data-node="db" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">database</span>
+            <span class="stk-node__name">PostgreSQL</span>
+          </button>
+          <button type="button" class="stk-node" data-node="deploy" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">dns</span>
+            <span class="stk-node__name">Nginx · Gunicorn</span>
+          </button>
+        </div>
+      </div>
+
+      {# Panneaux de détail : tous visibles sans JS, un seul avec JS #}
+      <div class="stk-arch__panels" aria-live="polite">
+        <div class="stk-panel" data-panel="django">
+          <p class="stk-panel__tag">Backend Framework</p>
+          <h3 class="stk-panel__title">Django</h3>
+          <p class="stk-panel__desc">{{ t.web_dev.django_desc }}</p>
+          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} FastAPI, Flask</p>
+        </div>
+        <div class="stk-panel" data-panel="browser">
+          <p class="stk-panel__tag">Frontend Reactivity</p>
+          <h3 class="stk-panel__title">{{ t.web_dev.node_browser }} + HTMX</h3>
+          <p class="stk-panel__desc">{{ t.web_dev.browser_desc }} {{ t.web_dev.htmx_desc }}</p>
+        </div>
+        <div class="stk-panel" data-panel="tailwind">
+          <p class="stk-panel__tag">{{ t.web_dev.tailwind_badge }}</p>
+          <h3 class="stk-panel__title">Tailwind CSS</h3>
+          <p class="stk-panel__desc">{{ t.web_dev.tailwind_desc }}</p>
+          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} Bootstrap, React</p>
+        </div>
+        <div class="stk-panel" data-panel="db">
+          <p class="stk-panel__tag">{{ t.web_dev.db_badge }}</p>
+          <h3 class="stk-panel__title">PostgreSQL</h3>
+          <p class="stk-panel__desc">{{ t.web_dev.db_desc }}</p>
+          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} MySQL</p>
+        </div>
+        <div class="stk-panel" data-panel="deploy">
+          <p class="stk-panel__tag">{{ t.web_dev.cap4_title }}</p>
+          <h3 class="stk-panel__title">Nginx · Gunicorn</h3>
+          <p class="stk-panel__desc">{{ t.web_dev.deploy_desc }}</p>
+        </div>
+      </div>
+    </div>
+
+    {# ---------- Capacités en lignes numérotées ---------- #}
+    <div class="stk-caps" data-reveal>
+      <div class="stk-caps__intro">
+        <h3 class="stk-caps__title">{{ t.web_dev.capabilities_title_1 }} {{ t.web_dev.capabilities_title_2 }}</h3>
+        <p class="stk-caps__desc">{{ t.web_dev.capabilities_desc }}</p>
+      </div>
+      <ol class="x-rows">
+        <li class="x-row"><span class="x-row__num">01</span><h4 class="x-row__title">{{ t.web_dev.cap1_title }}</h4><p class="x-row__desc">{{ t.web_dev.cap1_desc }}</p></li>
+        <li class="x-row"><span class="x-row__num">02</span><h4 class="x-row__title">{{ t.web_dev.cap2_title }}</h4><p class="x-row__desc">{{ t.web_dev.cap2_desc }}</p></li>
+        <li class="x-row"><span class="x-row__num">03</span><h4 class="x-row__title">{{ t.web_dev.cap3_title }}</h4><p class="x-row__desc">{{ t.web_dev.cap3_desc }}</p></li>
+        <li class="x-row"><span class="x-row__num">04</span><h4 class="x-row__title">{{ t.web_dev.cap4_title }}</h4><p class="x-row__desc">{{ t.web_dev.cap4_desc }}</p></li>
+      </ol>
+    </div>
+
+    {% if skills_dev %}
+    <div class="x-cloud" data-reveal>
+      <p class="x-cloud__label">{{ t.web_dev.tech_cloud_label }}</p>
+      <ul class="x-chips">
+        {% for skill in skills_dev %}<li>{{ skill.name }}{% if skill.detail %} <span>{{ skill.detail }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+  </div>
+</section>

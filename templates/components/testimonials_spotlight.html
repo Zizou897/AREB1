@@ -1,0 +1,45 @@
+{% comment %}
+  Témoignages — une seule voix à la fois, grande citation, sélecteur numéroté.
+  Sans JS : toutes les citations sont affichées les unes sous les autres.
+  Réf. 21st : Single Voice Spotlight Testimonial (7Ovr · Oliver) pour la grande citation
+  et l'auteur sous un filet ; Centered Testimonial (Shaban) pour la sobriété centrée sur la parole.
+{% endcomment %}
+<div id="temoignages" class="tst" data-tst>
+  <div class="tst__head" data-reveal>
+    <h2 class="tst__title">{{ t.about.testimonials_title }}</h2>
+    {% if testimonials|length > 1 %}
+    <div class="tst__nav" data-tst-nav hidden>
+      <button type="button" class="tst__btn" data-tst-prev aria-label="{{ t.about.prev }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+      <span class="tst__count"><span data-tst-index>01</span> / {{ testimonials|length|stringformat:"02d" }}</span>
+      <button type="button" class="tst__btn" data-tst-next aria-label="{{ t.about.next }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if testimonials %}
+  <div class="tst__stage" aria-live="polite">
+    {% for t_item in testimonials %}
+    <figure class="tst-quote" data-tst-item>
+      <span class="tst-quote__mark" aria-hidden="true">“</span>
+      <blockquote class="tst-quote__text">{{ t_item.content }}</blockquote>
+      <figcaption class="tst-quote__who">
+        {% if t_item.avatar %}
+        <img src="{{ t_item.avatar.url }}" alt="" class="tst-quote__avatar" width="48" height="48" loading="lazy">
+        {% else %}
+        <span class="tst-quote__avatar tst-quote__avatar--initials">{{ t_item.initials }}</span>
+        {% endif %}
+        <span>
+          <span class="tst-quote__name">{{ t_item.author_name }}</span>
+          <span class="tst-quote__role">{{ t_item.author_title }}</span>
+        </span>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% if testimonials|length > 1 %}
+  <div class="tst__bar" aria-hidden="true" hidden data-tst-bar><span data-tst-fill></span></div>
+  {% endif %}
+  {% else %}
+  <p class="tst__empty">{{ t.about.empty_testimonials }}</p>
+  {% endif %}
+</div>

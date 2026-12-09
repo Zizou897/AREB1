@@ -1,0 +1,62 @@
+{% comment %}
+  Studio IA — vignettes vidéo qui se lisent au survol (affiche seule sur écran tactile),
+  timecode en direct, clic pour ouvrir l'étude de cas.
+  Réf. 21st : Video Thumbnail Player (Ravi Katiyar) pour l'affiche, le bouton lecture
+  et le titre posé sur l'image.
+{% endcomment %}
+<section id="ai-creative" class="std scroll-mt-24 py-20 lg:py-32 border-t border-white/5 relative overflow-clip">
+  <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
+
+    <header class="std__head" data-reveal>
+      <p class="x-kicker"><span>//</span> {{ t.ai_studio.kicker }}</p>
+      <h2 class="x-title x-title--long">{{ t.ai_studio.title_1 }} <span class="x-outline">{{ t.ai_studio.title_2 }}</span></h2>
+      <div class="x-meta">
+        <p class="x-subtitle">{{ t.ai_studio.subtitle }}</p>
+        <span class="x-pill"><span class="x-pill__dot x-pill__dot--ai"></span>{{ t.ai_studio.badge1 }} · {{ t.ai_studio.badge2 }}</span>
+      </div>
+    </header>
+
+    {% if showcase_videos %}
+    <p class="std__hint" data-std-hint hidden>{{ t.ai_studio.hover_hint }}</p>
+    <div class="std-grid{% if showcase_videos|length > 1 %} std-grid--two{% endif %}" data-reveal>
+      {% for video in showcase_videos %}
+      <button type="button" class="std-card" data-std-card
+              hx-get="{% url 'projects:detail' video.pk %}" hx-target="#modal-root" hx-swap="innerHTML"
+              aria-label="{{ t.modal.watch_video|default:'Voir le spot' }} : {{ video.title }}">
+        {% if video.thumbnail %}
+        <img class="std-card__poster" src="{{ video.thumbnail.url }}" alt="" loading="lazy" width="800" height="500">
+        {% endif %}
+        {% if video.video_file %}
+        {# Sans affiche, on charge les métadonnées pour afficher la première image #}
+        <video class="std-card__video" {% if video.thumbnail %}data-src="{{ video.video_file.url }}" preload="none"{% else %}src="{{ video.video_file.url }}" preload="metadata"{% endif %} muted loop playsinline aria-hidden="true"></video>
+        {% endif %}
+        <span class="std-card__shade" aria-hidden="true"></span>
+
+        <span class="std-card__hud" aria-hidden="true">
+          <span class="std-card__rec"><span></span><span data-std-state>STANDBY</span></span>
+          <span class="std-card__tc" data-std-tc>00:00:00</span>
+        </span>
+
+        <span class="std-card__play" aria-hidden="true"><span class="material-symbols-outlined">play_arrow</span></span>
+
+        <span class="std-card__meta">
+          <span class="std-card__sector">{{ video.sector }}</span>
+          <span class="std-card__title">{{ video.title }}</span>
+          {% if video.stack %}<span class="std-card__stack">{{ video.stack|join:" · " }}</span>{% endif %}
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if skills_video %}
+    <div class="x-cloud" data-reveal>
+      <p class="x-cloud__label">{{ t.ai_studio.tools_cloud_label }}</p>
+      <ul class="x-chips">
+        {% for skill in skills_video %}<li>{{ skill.name }}{% if skill.detail %} <span>{{ skill.detail }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
