@@ -195,6 +195,62 @@
     }, { rootMargin: '100px' }).observe(root);
   }
 
+  /* ---------- À propos : le manifeste s'allume mot à mot au scroll ---------- */
+
+  function onScrollFrame(fn) {
+    var ticking = false;
+    var handler = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; fn(); });
+    };
+    window.addEventListener('scroll', handler, { passive: true });
+    window.addEventListener('resize', handler, { passive: true });
+    fn();
+  }
+
+  function setupScrollText() {
+    document.querySelectorAll('[data-scroll-text]').forEach(function (el) {
+      var words = splitWords(el);
+      var n = words.length;
+      if (!n) return;
+      onScrollFrame(function () {
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var start = vh * 0.85; // le premier mot s'allume quand le texte entre ici
+        var end = vh * 0.35;   // tout est allumé quand le bas du texte atteint ce point
+        var p = (start - r.top) / (start - end + r.height);
+        var lit = Math.max(0, Math.min(1, p)) * n;
+        for (var i = 0; i < n; i++) {
+          words[i].style.opacity = Math.max(0.16, Math.min(1, lit - i + 0.5)).toFixed(2);
+        }
+      });
+    });
+  }
+
+  /* ---------- À propos : visuels qui dérivent chacun à leur vitesse ---------- */
+
+  function setupScatter() {
+    var root = document.querySelector('[data-about-scatter]');
+    if (!root) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-speed]'));
+    if (!items.length) return;
+    var mq = window.matchMedia('(min-width: 1024px)');
+    onScrollFrame(function () {
+      if (!mq.matches) {
+        items.forEach(function (it) { it.style.removeProperty('--drift'); });
+        return;
+      }
+      var r = root.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var p = ((vh - r.top) / (vh + r.height)) * 2 - 1; // -1 → 1 pendant la traversée
+      items.forEach(function (it) {
+        it.style.setProperty('--drift', (p * parseFloat(it.getAttribute('data-speed'))).toFixed(1));
+      });
+    });
+  }
+
   /* ---------- Init ---------- */
 
   function init() {
@@ -204,6 +260,8 @@
     setupHeroParallax();
     setupDeck();
     setupMarquee();
+    setupScrollText();
+    setupScatter();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

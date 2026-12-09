@@ -36,6 +36,8 @@ def home(request):
         'testimonials': Testimonial.objects.all(),
         'contact_form': ContactForm(),
         'showcase_videos': showcase_videos,
+        # Section À propos : visuels dispersés autour du texte (projets ayant une miniature)
+        'about_gallery': list(all_projects.exclude(thumbnail='')[:5]),
     }
     return render(request, 'pages/home.html', context)
 

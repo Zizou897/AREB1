@@ -508,76 +508,71 @@
 </section>
 
 <!-- ============================== ABOUT & STUDIO PROFILE ============================== -->
-<section id="about" class="scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-background relative overflow-hidden">
+<section id="about" class="scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-background relative overflow-clip">
+
+  <!-- Manifeste au centre, visuels de projets dispersés qui dérivent au scroll
+       (réf. 21st : Scattered About · Sajad Entesari ; Text Scroll Reveal · Syed) -->
+  <div class="about-scatter" data-about-scatter>
+    <div class="about-scatter__copy">
+      <p class="about-scatter__kicker"><span aria-hidden="true">//</span> {{ t.about.kicker }}</p>
+      <h2 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.02]">{{ t.about.title }}</h2>
+      <p class="about-scatter__role">{{ t.about.role }}</p>
+      <p class="about-scatter__statement" data-scroll-text>{{ t.about.bio_1 }}</p>
+    </div>
+
+    {% if about_gallery %}
+    <ul class="about-scatter__media">
+      {% for project in about_gallery %}
+      <li class="about-scatter__item about-scatter__item--{{ forloop.counter }}" data-speed="{% cycle '-90' '70' '-50' '110' '-120' %}">
+        <button type="button" class="about-scatter__card"
+                hx-get="{% url 'projects:detail' project.pk %}" hx-target="#modal-root" hx-swap="innerHTML"
+                aria-label="{{ t.hero.featured_open }} : {{ project.title }}">
+          <img src="{{ project.thumbnail.url }}" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          <span class="about-scatter__caption">{{ project.title }}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
   <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
-    
-    <!-- Profile Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      
-      <!-- Left Column: Portrait & Location Tag -->
-      <div class="lg:col-span-5 relative" data-reveal>
-        <div class="w-full max-w-md mx-auto aspect-[3/4] relative overflow-hidden rounded-2xl border border-white/15 bg-surface-container shadow-md group">
-          <picture class="absolute inset-0 block h-full w-full">
-            <source srcset="{% static 'img/portrait.webp' %}" type="image/webp">
-            <img src="{% static 'img/portrait.jpg' %}" alt="Azeez Ridwan — Développeur Python/Django et Créateur IA"
-                 class="h-full w-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                 loading="lazy" width="900" height="1200">
-          </picture>
-          <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
-          <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between z-10">
-            <div>
-              <span class="badge-mono bg-background/80 backdrop-blur-md text-white">{{ site.name }}</span>
-              <p class="font-mono text-xs text-on-surface-variant/80 mt-1.5">{{ t.hero.meta_location }}</p>
-            </div>
-            <span class="w-2.5 h-2.5 rounded-full {% if site.available %}bg-emerald-400{% else %}bg-amber-400{% endif %} animate-ping"></span>
+
+    <!-- Profil : approche, chiffres, valeurs -->
+    <div class="about-profile grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pt-16 lg:pt-24 border-t border-white/5">
+
+      <div class="lg:col-span-5 lg:sticky lg:top-32" data-reveal>
+        <dl class="about-stats">
+          <div class="about-stats__item bento-card">
+            <dt>{{ t.about.stat1_lbl }}</dt>
+            <dd data-counter>{{ t.about.stat1_num }}</dd>
           </div>
-        </div>
+          <div class="about-stats__item bento-card">
+            <dt>{{ t.about.stat2_lbl }}</dt>
+            <dd data-counter>{{ t.about.stat2_num }}</dd>
+          </div>
+          <div class="about-stats__item about-stats__item--wide bento-card">
+            <dt>{{ t.about.stat3_lbl }}</dt>
+            <dd data-counter>{{ t.about.stat3_num }}</dd>
+            <span class="about-stats__status">
+              <span class="ar-hero__pulse {% if not site.available %}is-busy{% endif %}" aria-hidden="true"></span>
+              {% if site.available %}{{ t.hero.meta_available }}{% else %}{{ t.hero.meta_location }}{% endif %}
+            </span>
+          </div>
+        </dl>
       </div>
 
-      <!-- Right Column: Biography & Philosophy -->
-      <div class="lg:col-span-7 flex flex-col justify-center gap-6" data-reveal data-stagger="1">
-        
-        <div>
-          <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.05]">
-            {{ t.about.title }}
-          </h2>
-          <h3 class="font-headline text-lg sm:text-xl font-medium tracking-tight text-on-surface-variant/70 mt-2">
-            {{ t.about.role }}
-          </h3>
-        </div>
+      <div class="lg:col-span-7 flex flex-col gap-10" data-reveal data-stagger="1">
+        <p class="about-profile__approach">{{ t.about.bio_2 }}</p>
 
-        <div class="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed space-y-4 max-w-2xl">
-          <p>
-            {{ t.about.bio_1 }}
-          </p>
-          <p>
-            {{ t.about.bio_2 }}
-          </p>
-        </div>
-
-        <!-- Mini-Metrics Stats -->
-        <div class="grid grid-cols-3 gap-6 border-t border-white/10 pt-8 mt-4 max-w-lg">
-          <div>
-            <span class="font-headline text-2xl sm:text-3xl font-semibold text-white tabular-nums" data-counter>{{ t.about.stat1_num }}</span>
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mt-1">{{ t.about.stat1_lbl }}</span>
-          </div>
-          <div>
-            <span class="font-headline text-2xl sm:text-3xl font-semibold text-white tabular-nums" data-counter>{{ t.about.stat2_num }}</span>
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mt-1">{{ t.about.stat2_lbl }}</span>
-          </div>
-          <div>
-            <span class="font-headline text-2xl sm:text-3xl font-semibold text-white tabular-nums" data-counter>{{ t.about.stat3_num }}</span>
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-on-surface-variant mt-1">{{ t.about.stat3_lbl }}</span>
-          </div>
-        </div>
-
-        <!-- Studio Values Tags -->
-        <div class="flex flex-wrap gap-2 pt-4">
+        <ol class="about-values">
           {% for val in t.about.values %}
-          <span class="badge-mono bg-white/5 border-white/10 text-white">{{ val }}</span>
+          <li class="about-values__item">
+            <span class="about-values__num" aria-hidden="true">0{{ forloop.counter }}</span>
+            <span class="about-values__label">{{ val }}</span>
+          </li>
           {% endfor %}
-        </div>
-
+        </ol>
       </div>
 
     </div>

@@ -1,0 +1,187 @@
+/* ============================================================
+   À propos — manifeste qui s'allume au scroll + visuels dispersés
+   (réf. 21st : Scattered About · Sajad Entesari ;
+    Text Scroll Reveal · Syed ; Reveal Text · Pace UI)
+   ============================================================ */
+.about-scatter {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3vw, 3rem) 4rem;
+}
+.about-scatter__copy { position: relative; z-index: 2; max-width: 48rem; margin: 0 auto; text-align: center; }
+.about-scatter__kicker { margin: 0 0 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
+.about-scatter__kicker span { color: var(--cyan); }
+.about-scatter__role {
+  margin: 1rem 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.about-scatter__statement {
+  margin: 2.5rem auto 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.6vw, 2.15rem);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.about-scatter__statement .fx-word { transition: opacity 180ms linear; will-change: auto; }
+
+.about-scatter__media {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 2.5rem calc(-1 * clamp(1.25rem, 3vw, 3rem)) 0;
+  padding: 0 clamp(1.25rem, 3vw, 3rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.about-scatter__media::-webkit-scrollbar { display: none; }
+.about-scatter__item { flex: 0 0 72%; scroll-snap-align: start; }
+.about-scatter__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card-bg);
+  cursor: pointer;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+}
+.about-scatter__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(0.85) brightness(0.8);
+  transition: filter 500ms, transform 700ms var(--ease-out-expo);
+}
+.about-scatter__card:hover img,
+.about-scatter__card:focus-visible img { filter: none; transform: scale(1.04); }
+.about-scatter__card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.about-scatter__caption {
+  position: absolute;
+  left: 0.7rem; right: 0.7rem; bottom: 0.6rem;
+  overflow: hidden;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  transition: opacity 300ms, transform 300ms;
+}
+@media (hover: hover) {
+  .about-scatter__caption { opacity: 0; transform: translateY(4px); }
+  .about-scatter__card:hover .about-scatter__caption,
+  .about-scatter__card:focus-visible .about-scatter__caption { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1024px) {
+  .about-scatter { display: flex; align-items: center; min-height: 46rem; padding-bottom: 6rem; }
+  .about-scatter__copy { max-width: min(44rem, 50%); }
+  .about-scatter__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .about-scatter__item {
+    position: absolute;
+    width: var(--w);
+    pointer-events: auto;
+    transform: translate3d(0, calc(var(--drift, 0) * 1px), 0);
+    will-change: transform;
+  }
+  .about-scatter__item--1 { --w: clamp(10rem, 15vw, 15rem); left: 3%; top: 2%; }
+  .about-scatter__item--2 { --w: clamp(11rem, 17vw, 17rem); right: 3%; top: 6%; }
+  .about-scatter__item--3 { --w: clamp(9rem, 13vw, 13rem); left: 9%; bottom: 14%; }
+  .about-scatter__item--4 { --w: clamp(10rem, 15vw, 15rem); right: 8%; bottom: 18%; }
+  .about-scatter__item--5 { --w: clamp(7rem, 10vw, 10rem); left: 1.5%; top: 46%; }
+}
+
+/* ---------- Profil : chiffres collants + approche + valeurs ---------- */
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; }
+.about-stats__item { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 1.5rem; }
+.about-stats__item--wide { grid-column: 1 / -1; }
+.about-stats__item dt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.about-stats__item dd {
+  order: -1;
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.about-stats__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-body);
+}
+.about-profile__approach {
+  margin: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line-strong);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+.about-values { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.about-values__item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.35rem 0.25rem;
+  border-top: 1px solid var(--line);
+}
+.about-values__num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  transition: color 250ms;
+}
+.about-values__label {
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  transition: transform 450ms var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .about-values__item:hover .about-values__num { color: var(--cyan); }
+  .about-values__item:hover .about-values__label { transform: translateX(10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-values__label, .about-scatter__card img { transition: none; }
+}
