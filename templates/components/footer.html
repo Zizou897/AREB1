@@ -1,75 +1,83 @@
 {% load static %}
-<footer class="border-t border-white/5 bg-surface-container-lowest pt-16 pb-12">
+{% comment %}
+  Footer — colonnes de liens, ligne d'état (disponibilité + heure d'Abidjan), nom géant en bas.
+  Réf. 21st : Footer with Big Wordmark (Vilqor) pour le nom coupé en fondu et la ligne d'état ;
+  Wordmark Reveal Footer (DHxWhy) pour la rangée statut / heure locale et l'apparition du nom ;
+  Large Name Footer (Arihant Jain) pour la marque à gauche et les colonnes à droite.
+{% endcomment %}
+<footer class="ftr" data-ftr>
   <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
-    
-    <!-- Watermark / Brand Display -->
-    <div class="mb-12 select-none overflow-hidden">
-      <h2 class="font-display text-[clamp(2.5rem,8vw,6rem)] font-semibold tracking-tight text-white/[0.04] leading-none">
-        Azeez Ridwan
-      </h2>
-    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-white/5 text-sm">
-      <div class="flex flex-col gap-3.5">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg overflow-hidden border border-white/15 bg-surface-container flex items-center justify-center shadow-sm">
-            <img src="{% static 'img/logo.png' %}" alt="Logo AR" class="w-full h-full object-cover" width="32" height="32">
-          </div>
-          <span class="font-headline font-semibold text-sm tracking-tight text-white">Azeez Ridwan</span>
-        </div>
-        <p class="text-on-surface-variant text-xs leading-relaxed max-w-xs">
-          {{ t.footer.studio_desc }}
-        </p>
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <a href="{% url 'core:home' %}#accueil" class="ftr__logo">
+          <img src="{% static 'img/logo.png' %}" alt="" width="32" height="32">
+          <span>Azeez Ridwan</span>
+        </a>
+        <p class="ftr__desc">{{ t.footer.studio_desc }}</p>
       </div>
 
-      <div class="flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant/70">{{ t.footer.nav_title }}</span>
-        <div class="flex flex-col space-y-1.5 font-mono text-xs">
-          <a href="{% url 'core:home' %}#accueil" class="text-on-surface-variant hover:text-white transition-colors">{{ t.nav.work }}</a>
-          <a href="{% url 'projects:list' %}" class="text-on-surface-variant hover:text-white transition-colors">{{ t.nav.projects }}</a>
-          <a href="{% url 'core:home' %}#competences" class="text-on-surface-variant hover:text-white transition-colors">{{ t.nav.web_ai }}</a>
-          <a href="{% url 'core:home' %}#services" class="text-on-surface-variant hover:text-white transition-colors">{{ t.nav.services }}</a>
-          <a href="{% url 'core:home' %}#contact" class="text-on-surface-variant hover:text-white transition-colors">{{ t.nav.contact }}</a>
-        </div>
+      <nav class="ftr__col" aria-label="{{ t.footer.nav_title }}">
+        <p class="ftr__label">{{ t.footer.nav_title }}</p>
+        <ul>
+          <li><a href="{% url 'core:home' %}#accueil">{{ t.nav.work }}</a></li>
+          <li><a href="{% url 'projects:list' %}">{{ t.nav.projects }}</a></li>
+          <li><a href="{% url 'core:home' %}#competences">{{ t.nav.web_ai }}</a></li>
+          <li><a href="{% url 'core:home' %}#services">{{ t.nav.services }}</a></li>
+          <li><a href="{% url 'core:home' %}#contact">{{ t.nav.contact }}</a></li>
+        </ul>
+      </nav>
+
+      <div class="ftr__col">
+        <p class="ftr__label">{{ t.footer.direct_title }}</p>
+        <ul>
+          {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+          {% if site.whatsapp %}<li><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp <span>+{{ site.whatsapp }}</span></a></li>{% endif %}
+          {% if site.telegram %}<li><a href="https://t.me/{{ site.telegram }}" target="_blank" rel="noopener">Telegram <span>@{{ site.telegram }}</span></a></li>{% endif %}
+          <li class="ftr__muted">{{ site.location|default:'Abidjan, Côte d’Ivoire' }}</li>
+        </ul>
       </div>
 
-      <div class="flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant/70">{{ t.footer.direct_title }}</span>
-        <div class="flex flex-col space-y-1.5 font-mono text-xs">
-          {% if site.email %}
-          <a href="mailto:{{ site.email }}" class="text-on-surface-variant hover:text-white transition-colors flex items-center gap-1.5">
-            <span>{{ site.email }}</span>
-          </a>
-          {% endif %}
-          {% if site.whatsapp %}
-          <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" class="text-on-surface-variant hover:text-white transition-colors">
-            WhatsApp (+{{ site.whatsapp }})
-          </a>
-          {% endif %}
-          {% if site.telegram %}
-          <a href="https://t.me/{{ site.telegram }}" target="_blank" rel="noopener" class="text-on-surface-variant hover:text-white transition-colors">
-            Telegram (@{{ site.telegram }})
-          </a>
-          {% endif %}
-          <span class="text-on-surface-variant/60">{{ site.location|default:'Abidjan, Côte d’Ivoire' }}</span>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-3">
-        <span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant/70">{{ t.footer.socials_title }}</span>
-        <div class="flex flex-col space-y-1.5 font-mono text-xs">
-          {% if site.linkedin %}
-          <a href="{{ site.linkedin }}" target="_blank" rel="noopener" class="text-on-surface-variant hover:text-white transition-colors">LinkedIn</a>
-          {% endif %}
-          {% if site.github %}
-          <a href="{{ site.github }}" target="_blank" rel="noopener" class="text-on-surface-variant hover:text-white transition-colors">GitHub</a>
-          {% endif %}
-          <a href="{% url 'core:legal' %}" class="text-on-surface-variant hover:text-white transition-colors">{{ t.footer.legal }}</a>
-        </div>
+      <div class="ftr__col">
+        <p class="ftr__label">{{ t.footer.socials_title }}</p>
+        <ul>
+          {% if site.linkedin %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></li>{% endif %}
+          {% if site.github %}<li><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></li>{% endif %}
+          <li><a href="{% url 'core:legal' %}">{{ t.footer.legal }}</a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-on-surface-variant/60">
+    {# ---------- Ligne d'état ---------- #}
+    <div class="ftr__status">
+      <span class="ftr__state{% if not site.available %} is-busy{% endif %}">
+        <span class="ftr__dot" aria-hidden="true"></span>
+        {% if site.available %}{{ t.footer.available }}{% else %}{{ t.footer.busy }}{% endif %}
+      </span>
+      <span class="ftr__clock" data-ftr-clock-wrap hidden>
+        {{ t.footer.local_time }} <time data-ftr-clock>--:--</time> <span>GMT</span>
+      </span>
+      <a href="#" class="ftr__top" data-ftr-top>
+        {{ t.footer.back_to_top }} <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+      </a>
+    </div>
+  </div>
+
+  {# ---------- Nom géant : coupé en bas, en fondu, apparaît au défilement ---------- #}
+  <div class="ftr__mark" aria-hidden="true">
+    <svg class="ftr__mark-svg" viewBox="0 30 1000 120" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <linearGradient id="ftr-mark-fade" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset="0" stop-color="#f5f5f7" stop-opacity="0.22"/>
+          <stop offset="0.85" stop-color="#f5f5f7" stop-opacity="0.015"/>
+        </linearGradient>
+      </defs>
+      <text x="500" y="168" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs" fill="url(#ftr-mark-fade)">AZEEZ RIDWAN</text>
+    </svg>
+  </div>
+
+  <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="ftr__bottom">
       <p>{{ t.footer.rights }}</p>
       <p>{{ t.footer.built_with }}</p>
     </div>

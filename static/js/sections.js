@@ -188,7 +188,40 @@
     show(0);
   }
 
+  /* ---------- Footer : heure d'Abidjan, apparition du nom, retour en haut ---------- */
+  function setupFooter(root) {
+    var wrap = root.querySelector('[data-ftr-clock-wrap]');
+    var clock = root.querySelector('[data-ftr-clock]');
+    if (wrap && clock && window.Intl && Intl.DateTimeFormat) {
+      var fmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Abidjan' });
+      var tickClock = function () { clock.textContent = fmt.format(new Date()); };
+      tickClock();
+      wrap.hidden = false;
+      setInterval(tickClock, 15000);
+    }
+
+    if (!reduced && 'IntersectionObserver' in window) {
+      root.setAttribute('data-js', '');
+      var mark = root.querySelector('.ftr__mark');
+      new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          root.classList.add('is-in');
+          obs.disconnect();
+        });
+      }, { threshold: 0.35 }).observe(mark || root);
+    }
+
+    var top = root.querySelector('[data-ftr-top]');
+    if (top) top.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
   function init() {
+    var ftr = document.querySelector('[data-ftr]');
+    if (ftr) setupFooter(ftr);
     var arch = document.querySelector('[data-stk-arch]');
     var tst = document.querySelector('[data-tst]');
     if (arch) setupArch(arch);

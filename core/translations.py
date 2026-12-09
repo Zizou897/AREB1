@@ -271,6 +271,10 @@ TRANSLATIONS = {
             'rights': '© 2024-2026 Azeez Ridwan. Tous droits réservés.',
             'built_with': 'Conçu avec Django + HTMX + Tailwind',
             'legal': 'Mentions légales',
+            'available': 'Disponible pour projets sélectionnés',
+            'busy': 'Agenda complet pour le moment',
+            'local_time': 'Heure locale · Abidjan',
+            'back_to_top': 'Haut de page',
         }
     },
     'en': {
@@ -540,6 +544,10 @@ TRANSLATIONS = {
             'rights': '© 2024-2026 Azeez Ridwan. All rights reserved.',
             'built_with': 'Built with Django + HTMX + Tailwind',
             'legal': 'Legal Notice',
+            'available': 'Available for selected projects',
+            'busy': 'Fully booked for now',
+            'local_time': 'Local time · Abidjan',
+            'back_to_top': 'Back to top',
         }
     }
 }
