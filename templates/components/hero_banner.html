@@ -1,0 +1,103 @@
+{% load static %}
+{% comment %}
+  Banner immersif : adaptation de « Elias author hero » (Clevision, 21st.dev) en HTML + JS natif.
+  Nom géant en profondeur, portrait, projecteur « encre » au curseur, terminal qui s'écrit, carte projet 3D.
+  Tout le contenu est visible sans JS ; hero-banner.js n'ajoute que l'interaction.
+{% endcomment %}
+<div class="ar-hero__stage" data-ar-stage>
+
+  {# ---------- Nom géant (couche de base) ---------- #}
+  <h1 class="ar-hero__name">
+    <span class="sr-only">{{ t.hero.first_name }} {{ t.hero.last_name }} — {{ t.hero.title_1 }} {{ t.hero.title_2 }}</span>
+    <span class="ar-hero__word ar-hero__word--first" data-ar-depth="first" aria-hidden="true"><span class="ar-hero__clip">{% for ch in t.hero.first_name %}<span class="ar-letter" style="--i:{{ forloop.counter0 }}">{{ ch }}</span>{% endfor %}</span></span>
+    <span class="ar-hero__word ar-hero__word--last" data-ar-depth="last" aria-hidden="true"><span class="ar-hero__clip">{% for ch in t.hero.last_name %}<span class="ar-letter ar-letter--down" style="--i:{{ forloop.revcounter0 }}">{{ ch }}</span>{% endfor %}</span></span>
+  </h1>
+
+  {# ---------- Portrait ---------- #}
+  <div class="ar-hero__portrait" data-ar-depth="portrait">
+    <picture>
+      <source srcset="{% static 'img/portrait.webp' %}" type="image/webp">
+      <img src="{% static 'img/portrait.jpg' %}" alt="Azeez Ridwan, en costume sombre et lunettes rondes, bras croisés"
+           width="900" height="1612" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+
+  {# ---------- Couche « encre » révélée par le projecteur (desktop + souris) ---------- #}
+  <div class="ar-hero__ink" aria-hidden="true">
+    <div class="ar-hero__portrait ar-hero__portrait--ink" data-ar-depth="portrait">
+      <img src="{% static 'img/portrait.webp' %}" alt="" width="900" height="1612" decoding="async" loading="lazy">
+    </div>
+    <div class="ar-hero__name ar-hero__name--ink">
+      <span class="ar-hero__word ar-hero__word--first" data-ar-depth="first">{{ t.hero.first_name }}</span>
+      <span class="ar-hero__word ar-hero__word--last" data-ar-depth="last">{{ t.hero.last_name }}</span>
+    </div>
+  </div>
+
+  {# ---------- Intro (bas gauche) ---------- #}
+  <div class="ar-hero__intro">
+    <ul class="ar-hero__roles" aria-label="Profil">
+      {% for role in t.hero.roles %}<li>{{ role }}</li>{% endfor %}
+    </ul>
+    <p class="ar-hero__headline">{{ t.hero.title_1 }} <span>{{ t.hero.title_2 }}</span></p>
+    <p class="ar-hero__desc">{{ t.hero.subtitle }}</p>
+    <div class="ar-hero__actions">
+      <a href="#projets" class="btn-studio-secondary" data-magnetic="0.3">
+        {{ t.hero.btn_work }}
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#contact" class="btn-studio-primary" data-magnetic="0.3">
+        {{ t.hero.btn_start }}
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+      </a>
+    </div>
+    {% if site.linkedin or site.github %}
+    <ul class="ar-hero__social">
+      {% if site.linkedin %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}
+      {% if site.github %}<li><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
+    </ul>
+    {% endif %}
+  </div>
+
+  {# ---------- Terminal qui s'écrit (haut droite) ---------- #}
+  <div class="ar-hero__term" data-ar-term>
+    <div class="ar-hero__term-bar">
+      <span class="ar-hero__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="ar-hero__status">
+        <span class="ar-hero__pulse {% if not site.available %}is-busy{% endif %}" aria-hidden="true"></span>
+        {% if site.available %}{{ t.hero.meta_available }}{% else %}{{ t.hero.term_label }}{% endif %}
+      </span>
+    </div>
+    <p class="ar-hero__term-line"><span class="ar-hero__prompt" aria-hidden="true">~$</span> <span data-ar-type>{{ t.hero.term_lines.0 }}</span><span class="ar-hero__caret" aria-hidden="true"></span></p>
+    <template data-ar-lines>{% for line in t.hero.term_lines %}<span>{{ line }}</span>{% endfor %}</template>
+  </div>
+
+  {# ---------- Carte projet 3D (bas droite) ---------- #}
+  {% if featured_projects %}
+  <div class="ar-hero__feature" data-ar-feature>
+    <div class="ar-hero__feature-head">
+      <span>{{ t.hero.featured_label }}</span>
+      <button type="button" class="ar-hero__next" data-ar-next aria-label="{{ t.hero.featured_next }}">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+    <div class="ar-hero__cards" data-ar-cards>
+      {% for project in featured_projects|slice:":4" %}
+      <button type="button" class="ar-hero__card {% if forloop.first %}is-active{% endif %}"
+              hx-get="{% url 'projects:detail' project.pk %}" hx-target="#modal-root" hx-swap="innerHTML"
+              aria-label="{{ t.hero.featured_open }} : {{ project.title }}" {% if not forloop.first %}tabindex="-1" aria-hidden="true"{% endif %}>
+        <span class="ar-hero__card-media">
+          {% if project.thumbnail %}
+          <img src="{{ project.thumbnail.url }}" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          {% endif %}
+        </span>
+        <span class="ar-hero__card-body">
+          <span class="ar-hero__card-title">{{ project.title }}</span>
+          <span class="ar-hero__card-meta">{% if project.category == 'video' %}{{ t.projects.tab_video|default:'Vidéo IA' }}{% else %}{{ project.stack|slice:":3"|join:" · " }}{% endif %}</span>
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>

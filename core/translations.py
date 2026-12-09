@@ -37,6 +37,20 @@ TRANSLATIONS = {
             'tile4_badge': 'Showreel Vidéo Cinématique',
             'tile4_tools': 'Runway Gen-3 · Kling AI · Sora · ElevenLabs',
             'tile4_cta': 'Voir le Showreel',
+            # Banner (hero immersif)
+            'first_name': 'Azeez',
+            'last_name': 'Ridwan',
+            'roles': ['Développeur Python/Django', 'Créateur vidéo IA', 'Abidjan'],
+            'term_label': 'En ce moment',
+            'term_lines': [
+                'git commit -m "feat: espace membres & cotisations"',
+                'python manage.py test  →  OK',
+                'kling render --4k spot_publicitaire.mp4',
+                'deploy --prod  ✓ en ligne',
+            ],
+            'featured_label': 'Projet à la une',
+            'featured_next': 'Projet suivant',
+            'featured_open': 'Voir le projet',
         },
         'metrics': [
             {'value': '5', 'suffix': 'ans', 'label': "d'expérience"},
@@ -262,6 +276,20 @@ TRANSLATIONS = {
             'tile4_badge': 'Cinematic Video Reel',
             'tile4_tools': 'Runway Gen-3 · Kling AI · Sora · ElevenLabs',
             'tile4_cta': 'Watch Showreel',
+            # Banner (immersive hero)
+            'first_name': 'Azeez',
+            'last_name': 'Ridwan',
+            'roles': ['Python/Django Developer', 'AI Video Creator', 'Abidjan'],
+            'term_label': 'Right now',
+            'term_lines': [
+                'git commit -m "feat: member area & dues"',
+                'python manage.py test  →  OK',
+                'kling render --4k commercial_spot.mp4',
+                'deploy --prod  ✓ live',
+            ],
+            'featured_label': 'Featured project',
+            'featured_next': 'Next project',
+            'featured_open': 'View project',
         },
         'metrics': [
             {'value': '5', 'suffix': 'yrs', 'label': 'of experience'},

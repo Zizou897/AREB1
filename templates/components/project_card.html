@@ -1,5 +1,5 @@
 <article class="bento-card group flex h-full flex-col bg-surface-container border border-white/10 hover:border-white/25 transition-all duration-300 rounded-xl overflow-hidden shadow-xl"
-         data-reveal data-stagger="{{ forloop.counter0 }}">
+         {% if not stack_deck %}data-reveal data-stagger="{{ forloop.counter0 }}"{% endif %}>
   
   <!-- Thumbnail & Action Trigger -->
   <button type="button" class="project-thumb relative block w-full cursor-pointer text-left overflow-hidden aspect-[16/10]"

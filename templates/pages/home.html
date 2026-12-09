@@ -4,95 +4,8 @@
 {% block content %}
 
 <!-- ============================== HERO ============================== -->
-<section id="accueil" class="relative overflow-hidden min-h-screen flex flex-col pt-24 sm:pt-28">
-  <!-- Subtle Ambient Glow -->
-  <div class="pointer-events-none absolute top-0 right-0 w-2/3 h-[700px] bg-gradient-to-bl from-white/5 via-surface to-transparent opacity-40 blur-3xl -z-10" aria-hidden="true"></div>
-
-  <!-- Left Column: Editorial Brand & Meta (Desktop) — anchored to the section, not the compact content row -->
-  <div class="hidden lg:flex flex-col items-center justify-between absolute left-5 xl:left-8 top-28 bottom-48 z-20">
-    <div class="w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-surface-container flex items-center justify-center shadow-md">
-      <img src="{% static 'img/logo.png' %}" alt="Logo AR" class="w-full h-full object-cover" width="40" height="40">
-    </div>
-    <div class="flex flex-col items-center gap-4">
-      <div class="w-px h-14 bg-white/15"></div>
-      <span class="font-mono text-[10px] text-on-surface-variant [writing-mode:vertical-rl] rotate-180 tracking-[0.15em] uppercase whitespace-nowrap opacity-75">
-        {{ t.hero.meta_location }}
-      </span>
-    </div>
-  </div>
-
-  <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex items-center w-full py-10">
-    <div class="flex flex-col lg:flex-row w-full gap-8 lg:gap-14 relative">
-
-      <!-- Right Column: Main Hero Content -->
-      <div class="flex flex-col lg:flex-row lg:items-center w-full gap-12 lg:gap-16 z-10 lg:pl-20">
-
-        <!-- Text Column -->
-        <div class="flex flex-col w-full lg:w-[54%] xl:w-1/2 shrink-0">
-
-          <!-- Status Badge (Mobile / Tablet) -->
-          <div class="flex lg:hidden items-center gap-2 mb-6">
-            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface-container-low px-3.5 py-1.5 font-mono text-xs text-on-surface-variant">
-              <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full {% if site.available %}bg-emerald-400{% else %}bg-amber-400{% endif %} opacity-60"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full {% if site.available %}bg-emerald-400{% else %}bg-amber-400{% endif %}"></span>
-              </span>
-              {{ t.hero.badge }}
-            </span>
-          </div>
-
-          <!-- Headline -->
-          <div class="flex flex-col gap-4" data-reveal>
-            <h1 class="font-display text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-white">
-              {{ t.hero.title_1 }} <br/>
-              <span class="text-on-surface-variant/70">{{ t.hero.title_2 }}</span>
-            </h1>
-          </div>
-
-          <!-- Subtitle -->
-          <p class="font-sans text-base sm:text-lg text-on-surface-variant leading-relaxed mt-8 max-w-lg" data-reveal data-stagger="1">
-            {{ t.hero.subtitle }}
-          </p>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 mt-10" data-reveal data-stagger="2">
-            <a href="#projets" class="btn-studio-secondary w-full sm:w-auto" data-magnetic="0.3">
-              {{ t.hero.btn_work }}
-              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </a>
-            <a href="#contact" class="btn-studio-primary w-full sm:w-auto" data-magnetic="0.3">
-              {{ t.hero.btn_start }}
-              <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Photo Column -->
-        <div class="w-full flex justify-center lg:justify-end lg:w-[46%] xl:w-1/2" data-reveal data-stagger="1">
-          <div class="flex flex-col items-center gap-5">
-            <div class="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80">
-              <canvas id="hero-particles" class="absolute pointer-events-none" data-bleed="32" data-bleed-sm="48" aria-hidden="true"></canvas>
-              <div class="relative w-full h-full rounded-full overflow-hidden border border-white/10 bg-surface-container shadow-md">
-                <picture class="absolute inset-0 block h-full w-full">
-                  <source srcset="{% static 'img/portrait_face.webp' %}" type="image/webp">
-                  <img src="{% static 'img/portrait_face.jpg' %}" alt="Azeez Ridwan — Développeur Python/Django et Créateur IA"
-                       class="h-full w-full object-cover object-top" width="640" height="640">
-                </picture>
-              </div>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <span class="badge-mono bg-surface-container-low border border-white/10 text-white">{{ site.name }}</span>
-              <span class="relative flex h-2.5 w-2.5">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full {% if site.available %}bg-emerald-400{% else %}bg-amber-400{% endif %} opacity-60"></span>
-                <span class="relative inline-flex h-2.5 w-2.5 rounded-full {% if site.available %}bg-emerald-400{% else %}bg-amber-400{% endif %}"></span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
+<section id="accueil" class="ar-hero relative overflow-clip" data-ar-hero>
+  {% include 'components/hero_banner.html' %}
 
   <!-- Bandeau Métriques Studio -->
   <div class="relative border-y border-white/5 bg-surface-container-lowest/60 mt-6 lg:mt-8">
@@ -108,6 +21,21 @@
     </dl>
   </div>
 </section>
+
+<!-- ============================== TECH MARQUEE (vitesse liée au scroll) ============================== -->
+{% if skills_dev %}
+<section class="tech-marquee border-t border-white/5 bg-background py-7 sm:py-9" aria-label="{{ t.web_dev.stack_title }}" data-tech-marquee>
+  <div class="tech-marquee__track">
+    {% for copy in "ab" %}
+    <ul class="tech-marquee__group" {% if copy == "b" %}aria-hidden="true"{% endif %}>
+      {% for skill in skills_dev %}
+      <li class="tech-marquee__item">{{ skill.name }}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <!-- ============================== SELECTED WORK (PROJETS) ============================== -->
 <section id="projets" class="scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-background">
@@ -132,8 +60,8 @@
     </div>
 
     <!-- Featured Projects -->
-    <div id="projects-grid" class="mt-12 grid gap-6 sm:gap-8" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));">
-      {% include 'components/projects_grid.html' with projects=featured_projects %}
+    <div id="projects-grid" class="stack-deck mt-12 grid gap-6 sm:gap-8" data-stack-deck style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));">
+      {% include 'components/projects_grid.html' with projects=featured_projects stack_deck=True %}
     </div>
 
     <!-- AI Video Production Highlight Showcase -->
@@ -433,7 +361,7 @@
 </section>
 
 <!-- ============================== SERVICES & CAPABILITIES ============================== -->
-<section id="services" class="scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-surface-container-lowest/40 relative overflow-hidden">
+<section id="services" class="scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-surface-container-lowest/40 relative overflow-clip">
   <!-- Ambient background glow -->
   <div class="pointer-events-none absolute top-1/3 right-0 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[140px] -z-10" aria-hidden="true"></div>
 
@@ -455,13 +383,14 @@
     </div>
 
     <!-- Services Bento / List Layout (3 Pillars) -->
-    <div class="flex flex-col gap-8 w-full" data-reveal data-stagger="1">
+    <div class="services-deck flex flex-col gap-8 w-full pb-8" data-stack-deck>
       
       <!-- Service Pillar 1: Web Development -->
       <div class="bento-card group relative w-full bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:bg-surface-container-high border border-white/10 hover:border-white/25">
         <div class="grid grid-cols-1 lg:grid-cols-12 h-full">
           <!-- Content Side -->
-          <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between z-10">
+          <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between z-10 relative">
+            <span class="service-numeral" aria-hidden="true">01</span>
             <div>
               <div class="flex items-center gap-3 text-white mb-4">
                 <span class="material-symbols-outlined text-[28px] text-white">code_blocks</span>
@@ -504,7 +433,8 @@
       <div class="bento-card group relative w-full bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:bg-surface-container-high border border-white/10 hover:border-white/25">
         <div class="grid grid-cols-1 lg:grid-cols-12 h-full">
           <!-- Content Side -->
-          <div class="lg:col-span-7 lg:order-last p-8 sm:p-12 flex flex-col justify-between z-10">
+          <div class="lg:col-span-7 lg:order-last p-8 sm:p-12 flex flex-col justify-between z-10 relative">
+            <span class="service-numeral" aria-hidden="true">02</span>
             <div>
               <div class="flex items-center gap-3 text-white mb-4">
                 <span class="material-symbols-outlined text-[28px] text-white">movie</span>
