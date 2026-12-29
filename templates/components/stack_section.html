@@ -67,7 +67,7 @@
           <p class="stk-panel__tag">Backend Framework</p>
           <h3 class="stk-panel__title">Django</h3>
           <p class="stk-panel__desc">{{ t.web_dev.django_desc }}</p>
-          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} FastAPI, Flask</p>
+          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} FastAPI, Node.js</p>
         </div>
         <div class="stk-panel" data-panel="browser">
           <p class="stk-panel__tag">Frontend Reactivity</p>
@@ -78,7 +78,7 @@
           <p class="stk-panel__tag">{{ t.web_dev.tailwind_badge }}</p>
           <h3 class="stk-panel__title">Tailwind CSS</h3>
           <p class="stk-panel__desc">{{ t.web_dev.tailwind_desc }}</p>
-          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} Bootstrap, React</p>
+          <p class="stk-panel__also">// {{ t.web_dev.also_fluent }} Bootstrap, React, Next.js</p>
         </div>
         <div class="stk-panel" data-panel="db">
           <p class="stk-panel__tag">{{ t.web_dev.db_badge }}</p>
@@ -111,9 +111,17 @@
     {% if skills_dev %}
     <div class="x-cloud" data-reveal>
       <p class="x-cloud__label">{{ t.web_dev.tech_cloud_label }}</p>
-      <ul class="x-chips">
-        {% for skill in skills_dev %}<li>{{ skill.name }}{% if skill.detail %} <span>{{ skill.detail }}</span>{% endif %}</li>{% endfor %}
-      </ul>
+      {% regroup skills_dev by detail as skill_families %}
+      <div class="stk-families">
+        {% for family in skill_families %}
+        <div class="stk-family">
+          <p class="stk-family__name">{{ family.grouper }}</p>
+          <ul class="x-chips">
+            {% for skill in family.list %}<li>{{ skill.name }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
     </div>
     {% endif %}
 

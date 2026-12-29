@@ -50,6 +50,11 @@
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
       </a>
     </div>
+    {% if cv_url %}
+    <a href="{{ cv_url }}" class="x-link ar-hero__cv" download>
+      {{ t.journey.cv_btn }} <span class="material-symbols-outlined" aria-hidden="true">download</span>
+    </a>
+    {% endif %}
     {% if site.linkedin or site.github %}
     <ul class="ar-hero__social">
       {% if site.linkedin %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}

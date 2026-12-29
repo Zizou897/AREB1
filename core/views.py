@@ -34,6 +34,7 @@ def home(request):
         'skills_dev': Skill.objects.filter(category='dev'),
         'skills_video': skills_video,
         'testimonials': Testimonial.objects.all(),
+        'projects_count': all_projects.count(),
         'contact_form': ContactForm(),
         'showcase_videos': showcase_videos,
         # Section À propos : visuels dispersés autour du texte (projets ayant une miniature)

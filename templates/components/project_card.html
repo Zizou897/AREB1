@@ -29,7 +29,9 @@
       <span class="badge-mono bg-background/80 backdrop-blur-md">
         {% if project.category == 'video' %}{{ t.projects.tab_video|default:'Vidéo IA' }}{% else %}{{ t.projects.tab_web|default:'Dév Web' }}{% endif %}
       </span>
-      {% if project.sector %}
+      {% if project.is_in_progress %}
+      <span class="prj-status">{{ t.projects.status_in_progress }}</span>
+      {% elif project.sector %}
       <span class="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant/90 bg-background/70 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
         {{ project.sector }}
       </span>

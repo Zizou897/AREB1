@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{{ t.meta_title|default:'Azeez Ridwan — Développeur Python/Django & Créateur IA · Abidjan' }}{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}{{ t.meta_description|default:'Portfolio Azeez Ridwan — Développeur Python/Django et créateur vidéo IA.' }}{% endblock %}">
+  <title>{% block title %}{{ t.meta_title|default:'Azeez Ridwan — Développeur Full-Stack Python/Django & Créateur IA · Abidjan' }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ t.meta_description|default:'Portfolio Azeez Ridwan — Développeur full-stack et créateur vidéo IA.' }}{% endblock %}">
 
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="alternate" hreflang="fr" href="{{ site_url }}{{ lang_switch_url_fr }}">
@@ -125,7 +125,7 @@
           "@type": "Person",
           "@id": "{{ site_url }}/#person",
           "name": "{{ site.name }}",
-          "jobTitle": "Développeur Python/Django & Créateur IA",
+          "jobTitle": "Développeur Full-Stack",
           "url": "{{ site_url }}/",
           "image": "{{ site_url }}{% static 'img/portrait.jpg' %}",
           "email": "mailto:{{ site.email }}",
@@ -138,7 +138,7 @@
             {% if site.linkedin %}"{{ site.linkedin }}"{% if site.github %},{% endif %}{% endif %}
             {% if site.github %}"{{ site.github }}"{% endif %}
           ],
-          "knowsAbout": ["Python", "Django", "HTMX", "PostgreSQL", "API REST", "Production vidéo IA"]
+          "knowsAbout": ["Python", "Django", "FastAPI", "React", "HTMX", "PostgreSQL", "API REST", "Production vidéo IA"]
         },
         {
           "@type": "WebSite",

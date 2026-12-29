@@ -38,8 +38,11 @@
     <!-- Modal Content -->
     <div class="p-6 sm:p-10">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
-        <span class="badge-mono bg-white/10 text-white">
-          {{ project.get_category_display }}{% if project.sector %} · {{ project.sector }}{% endif %}
+        <span class="flex flex-wrap items-center gap-2">
+          <span class="badge-mono bg-white/10 text-white">
+            {{ project.get_category_display }}{% if project.sector %} · {{ project.sector }}{% endif %}
+          </span>
+          {% if project.is_in_progress %}<span class="prj-status">{{ t.projects.status_in_progress }}</span>{% endif %}
         </span>
         <span class="font-mono text-xs text-on-surface-variant/70">{{ t.modal.case_study }}</span>
       </div>

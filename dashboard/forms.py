@@ -38,7 +38,7 @@ class ProjectForm(forms.ModelForm):
     class Meta:
         model = Project
         fields = [
-            'title', 'category', 'sector', 'thumbnail', 'featured',
+            'title', 'category', 'sector', 'thumbnail', 'status', 'featured',
             'description', 'problem', 'solution', 'result',
             'live_url', 'video_file',
         ]
@@ -47,11 +47,12 @@ class ProjectForm(forms.ModelForm):
             'category': forms.Select(attrs={'class': INPUT}),
             'sector': forms.TextInput(attrs={'class': INPUT, 'placeholder': 'E-commerce, Restauration, Fintech…'}),
             'thumbnail': forms.ClearableFileInput(attrs={'class': INPUT + ' py-2.5'}),
+            'status': forms.Select(attrs={'class': INPUT}),
             'featured': forms.CheckboxInput(attrs={'class': CHECKBOX}),
             'description': forms.Textarea(attrs={'class': INPUT, 'rows': 3, 'placeholder': 'Description générale du projet'}),
             'problem': forms.Textarea(attrs={'class': INPUT, 'rows': 3, 'placeholder': 'Quel problème précis le client rencontrait-il ?'}),
             'solution': forms.Textarea(attrs={'class': INPUT, 'rows': 3, 'placeholder': 'Quelle architecture et solution technique ont été déployées ?'}),
-            'result': forms.Textarea(attrs={'class': INPUT, 'rows': 3, 'placeholder': 'Résultat chiffré (ex. +45% de conversion, temps de chargement divisé par 3)'}),
+            'result': forms.Textarea(attrs={'class': INPUT, 'rows': 3, 'placeholder': 'Résultat obtenu (uniquement des faits vérifiables)'}),
             'live_url': forms.URLInput(attrs={'class': INPUT, 'placeholder': 'https://monsite.com'}),
             'video_file': forms.ClearableFileInput(attrs={'class': INPUT + ' py-2.5', 'accept': 'video/mp4,video/webm,video/quicktime'}),
         }
@@ -152,6 +153,7 @@ class TestimonialForm(forms.ModelForm):
             'content': forms.Textarea(attrs={'class': INPUT, 'rows': 4, 'placeholder': 'Témoignage du client...'}),
             'project': forms.Select(attrs={'class': INPUT}),
             'avatar': forms.ClearableFileInput(attrs={'class': INPUT + ' py-2.5'}),
+            'status': forms.Select(attrs={'class': INPUT}),
             'featured': forms.CheckboxInput(attrs={'class': CHECKBOX}),
         }
 

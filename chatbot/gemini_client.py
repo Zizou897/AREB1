@@ -5,7 +5,7 @@ from django.conf import settings
 from google import genai
 from google.genai import types
 
-from .prompts import LEAD_BLOCK_PATTERN, SYSTEM_PROMPT
+from .prompts import LEAD_BLOCK_PATTERN, build_system_prompt
 
 MODEL_NAME = 'gemini-3.5-flash-lite'
 
@@ -40,7 +40,7 @@ def ask_gemini(history):
     chat = client.chats.create(
         model=MODEL_NAME,
         config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
+            system_instruction=build_system_prompt(),
             max_output_tokens=500,
         ),
         history=gemini_history,

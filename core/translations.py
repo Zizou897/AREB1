@@ -5,13 +5,14 @@ Dictionnaire de traductions bilingues FR / EN pour Azeez Ridwan Studio.
 TRANSLATIONS = {
     'fr': {
         'code': 'fr',
-        'meta_title': 'Azeez Ridwan — Développeur Python/Django & Créateur IA · Abidjan',
-        'meta_description': "Portfolio d'Azeez Ridwan — Développeur Python/Django (5+ ans d'expérience) et créateur de médias synthétiques & vidéos IA. Projets, architecture et contact.",
+        'meta_title': 'Azeez Ridwan — Développeur Full-Stack Python/Django & Créateur IA · Abidjan',
+        'meta_description': "Portfolio d'Azeez Ridwan, développeur full-stack à Abidjan depuis 2022 : sites, applications métier et plateformes avec Django, FastAPI et React. Projets, parcours et contact.",
         'nav': {
             'work': 'Accueil',
             'projects': 'Projets',
             'web_ai': 'Web & IA',
             'services': 'Services',
+            'journey': 'Parcours',
             'about': 'À Propos',
             'contact': 'Contact',
             'start_project': 'Démarrer un projet',
@@ -40,10 +41,10 @@ TRANSLATIONS = {
             # Banner (hero immersif)
             'first_name': 'Azeez',
             'last_name': 'Ridwan',
-            'roles': ['Développeur Python/Django', 'Créateur vidéo IA', 'Abidjan'],
+            'roles': ['Développeur Full-Stack', 'Créateur vidéo IA', 'Abidjan'],
             'term_label': 'En ce moment',
             'term_lines': [
-                'git commit -m "feat: espace membres & cotisations"',
+                'git commit -m "feat: espace agence & quittances"',
                 'python manage.py test  →  OK',
                 'kling render --4k spot_publicitaire.mp4',
                 'deploy --prod  ✓ en ligne',
@@ -53,10 +54,11 @@ TRANSLATIONS = {
             'featured_open': 'Voir le projet',
         },
         'metrics': [
-            {'value': '5', 'suffix': 'ans', 'label': "d'expérience"},
-            {'value': '10', 'suffix': '+', 'label': 'projets livrés'},
+            {'value': '2022', 'suffix': '', 'label': 'développeur depuis'},
+            # 'count' : valeur calculée dans la vue (Project.objects.count()).
+            {'count': True, 'suffix': '', 'label': 'projets présentés'},
             {'value': '8', 'suffix': '+', 'label': 'technologies maîtrisées'},
-            {'value': '15', 'suffix': '+', 'label': 'clients & partenaires'},
+            {'value': '2', 'suffix': '', 'label': 'plateformes lancées'},
         ],
         'projects': {
             'kicker': 'Projets Sélectionnés',
@@ -75,6 +77,7 @@ TRANSLATIONS = {
             'coming_soon_title': "Vidéos IA en cours d'intégration",
             'coming_soon_desc': 'Mes créations vidéos et spots publicitaires générés par IA sont en cours de mise en ligne.',
             'empty_cat': 'Aucun projet dans cette catégorie pour le moment.',
+            'status_in_progress': 'En cours',
             'ai_banner_badge': 'Pipeline de Production IA',
             'ai_banner_sub': 'Next-Gen Creative Studio',
             'ai_banner_title': 'Vidéos Publicitaires & Visuels',
@@ -88,7 +91,7 @@ TRANSLATIONS = {
             'watch_youtube': 'Regarder sur YouTube',
             'problem': 'Problématique',
             'solution': 'Solution Apportée',
-            'result': 'Résultat Mesurable',
+            'result': 'Résultat',
             'tech_arch': 'Technologies & Architecture',
             'visit_site': 'Visiter le site',
             'close': 'Fermer',
@@ -98,7 +101,7 @@ TRANSLATIONS = {
             'title_1': 'Concevoir des Produits',
             'title_2': 'Digitaux Performants.',
             'subtitle': 'Je conçois et développe des plateformes et applications web modernes, performantes et sécurisées, répondant avec précision aux besoins réels des entreprises.',
-            'exp_badge': "5+ Ans d'expérience",
+            'exp_badge': "Près de 5 ans d'expérience",
             'stack_title': 'Stack.Core Architecture',
             'django_desc': 'Architecture robuste et scalable, sécurité intégrée (CSRF, XSS, SQLi), ORM puissant et vélocité de livraison pour applications métier critiques.',
             'htmx_desc': 'Interactions dynamiques hypermedia sans rechargement complet, offrant la fluidité d’une SPA sans la surcharge ni la fragilité des frameworks JS lourds.',
@@ -158,10 +161,10 @@ TRANSLATIONS = {
             'kicker': 'Capacités Clés',
             'title_1': 'Services &',
             'title_2': 'Expertises.',
-            'subtitle': 'Nous fusionnons une ingénierie logicielle rigoureuse avec l’intelligence artificielle d’avant-garde pour concevoir des expériences digitales d’exception, à la croisée de la performance technique et de l’impact visuel.',
+            'subtitle': 'Je fusionne une ingénierie logicielle rigoureuse avec l’intelligence artificielle d’avant-garde pour concevoir des expériences digitales d’exception, à la croisée de la performance technique et de l’impact visuel.',
             's1_badge': '01 / Ingénierie',
             's1_title': 'Développement Web & Applications',
-            's1_desc': 'Conception et déploiement d’applications web robustes et évolutives. Des tableaux de bord opérationnels complexes aux plateformes métier sur mesure, nous bâtissons des systèmes taillés pour la vitesse, la sécurité et la clarté.',
+            's1_desc': 'Conception et déploiement d’applications web robustes et évolutives. Des tableaux de bord opérationnels complexes aux plateformes métier sur mesure, je bâtis des systèmes taillés pour la vitesse, la sécurité et la clarté.',
             's1_items': [
                 'Applications Métier & PME',
                 'Architecture API & Microservices',
@@ -170,7 +173,7 @@ TRANSLATIONS = {
             ],
             's2_badge': '02 / Créatif',
             's2_title': 'Direction Artistique & Visuels IA',
-            's2_desc': 'Création d’imageries photoréalistes et de concepts visuels d’avant-garde via les modèles génératifs de pointe. Nous façonnons des identités visuelles uniques qui subliment les récits de marque au-delà des limites de la photographie classique.',
+            's2_desc': 'Création d’imageries photoréalistes et de concepts visuels d’avant-garde via les modèles génératifs de pointe. Je façonne des identités visuelles uniques qui subliment les récits de marque au-delà des limites de la photographie classique.',
             's2_items': [
                 'Imagerie Produit Photoréaliste',
                 'Direction Artistique de Marque',
@@ -213,13 +216,13 @@ TRANSLATIONS = {
         'about': {
             'kicker': 'Profil & Vision',
             'title': 'Je suis Azeez Ridwan.',
-            'role': 'Développeur · Créateur IA · Architecte Digital',
-            'bio_1': "Je conçois des expériences digitales à la croisée d'une logique backend robuste et d'une direction artistique percutante. Mon travail ne se limite pas à écrire du code : je structure des architectures qui durent et des interfaces qui captivent.",
-            'bio_2': "Mon approche repose sur le minimalisme technique : éliminer le superflu pour amplifier l'essentiel. Chaque ligne de code Python, chaque interaction HTMX et chaque plan vidéo généré par IA répond à un objectif précis de clarté, de performance et d'impact.",
-            'stat1_num': '5+',
-            'stat1_lbl': 'Années Dev',
-            'stat2_num': '10+',
-            'stat2_lbl': 'Projets Clés',
+            'role': 'Développeur Full-Stack · Créateur IA',
+            'bio_1': "Développeur full-stack basé à Abidjan, je conçois, développe et mets en ligne des sites et des applications métier avec Django, FastAPI, HTMX, React et PostgreSQL.",
+            'bio_2': "J'accompagne des entreprises et des associations, du cahier des charges au déploiement sur VPS, et j'ai lancé mes propres plateformes, Vozavi et Notre Mariage. J'ai aussi été formateur Python.",
+            'stat1_num': '2022',
+            'stat1_lbl': 'Développeur depuis',
+            # stat2 : nombre de projets, calculé dans la vue.
+            'stat2_lbl': 'Projets présentés',
             'stat3_num': '100%',
             'stat3_lbl': 'Code & IA',
             'values': [
@@ -279,13 +282,14 @@ TRANSLATIONS = {
     },
     'en': {
         'code': 'en',
-        'meta_title': 'Azeez Ridwan — Python/Django Developer & AI Creative · Abidjan',
-        'meta_description': 'Portfolio of Azeez Ridwan — Full-Stack Python/Django developer (5+ years exp.) and synthetic media / AI commercials creator. Projects, architecture & contact.',
+        'meta_title': 'Azeez Ridwan — Full-Stack Python/Django Developer & AI Creative · Abidjan',
+        'meta_description': 'Portfolio of Azeez Ridwan, full-stack developer in Abidjan since 2022: websites, business applications and platforms with Django, FastAPI and React. Projects, experience and contact.',
         'nav': {
             'work': 'Home',
             'projects': 'Projects',
             'web_ai': 'Web & AI',
             'services': 'Services',
+            'journey': 'Experience',
             'about': 'About',
             'contact': 'Contact',
             'start_project': 'Start a Project',
@@ -314,10 +318,10 @@ TRANSLATIONS = {
             # Banner (immersive hero)
             'first_name': 'Azeez',
             'last_name': 'Ridwan',
-            'roles': ['Python/Django Developer', 'AI Video Creator', 'Abidjan'],
+            'roles': ['Full-Stack Developer', 'AI Video Creator', 'Abidjan'],
             'term_label': 'Right now',
             'term_lines': [
-                'git commit -m "feat: member area & dues"',
+                'git commit -m "feat: agency area & rent receipts"',
                 'python manage.py test  →  OK',
                 'kling render --4k commercial_spot.mp4',
                 'deploy --prod  ✓ live',
@@ -327,10 +331,10 @@ TRANSLATIONS = {
             'featured_open': 'View project',
         },
         'metrics': [
-            {'value': '5', 'suffix': 'yrs', 'label': 'of experience'},
-            {'value': '10', 'suffix': '+', 'label': 'shipped projects'},
+            {'value': '2022', 'suffix': '', 'label': 'developer since'},
+            {'count': True, 'suffix': '', 'label': 'projects shown'},
             {'value': '8', 'suffix': '+', 'label': 'mastered technologies'},
-            {'value': '15', 'suffix': '+', 'label': 'clients & partners'},
+            {'value': '2', 'suffix': '', 'label': 'platforms launched'},
         ],
         'projects': {
             'kicker': 'Selected Projects',
@@ -348,6 +352,7 @@ TRANSLATIONS = {
             'coming_soon_title': 'AI Video showcase in progress',
             'coming_soon_desc': 'My generative AI commercials and video productions are being published soon.',
             'empty_cat': 'No projects in this category at the moment.',
+            'status_in_progress': 'In progress',
             'ai_banner_badge': 'AI Production Pipeline',
             'ai_banner_sub': 'Next-Gen Creative Studio',
             'ai_banner_title': 'Commercial Films & Visuals',
@@ -361,7 +366,7 @@ TRANSLATIONS = {
             'watch_youtube': 'Watch on YouTube',
             'problem': 'Challenge / Problem',
             'solution': 'Engineered Solution',
-            'result': 'Measurable Outcome',
+            'result': 'Outcome',
             'tech_arch': 'Technologies & Architecture',
             'visit_site': 'Visit Live Site',
             'close': 'Close',
@@ -371,7 +376,7 @@ TRANSLATIONS = {
             'title_1': 'Building Digital',
             'title_2': 'Products That Work.',
             'subtitle': 'I architect and build modern, scalable, and secure web applications tailored with precision to real business needs.',
-            'exp_badge': '5+ Years Experience',
+            'exp_badge': 'Nearly 5 years of experience',
             'stack_title': 'Stack.Core Architecture',
             'django_desc': 'Robust, scalable architecture, built-in enterprise security (CSRF, XSS, SQLi), powerful ORM, and high delivery velocity for critical business apps.',
             'htmx_desc': 'Hypermedia-driven interactions providing modern SPA-like reactivity without the overhead, fragility, or bloat of heavy JavaScript frameworks.',
@@ -431,10 +436,10 @@ TRANSLATIONS = {
             'kicker': 'Core Capabilities',
             'title_1': 'Services &',
             'title_2': 'Expertises.',
-            'subtitle': 'We merge rigorous software engineering with avant-garde artificial intelligence to deliver digital experiences that define industry standards.',
+            'subtitle': 'I merge rigorous software engineering with avant-garde artificial intelligence to deliver digital experiences that define industry standards.',
             's1_badge': '01 / Engineering',
             's1_title': 'Web Development & Platforms',
-            's1_desc': 'Architecting resilient, high-performance web applications. From complex operational dashboards to bespoke digital platforms, we build systems designed for scale, speed, and seamless user interaction.',
+            's1_desc': 'Architecting resilient, high-performance web applications. From complex operational dashboards to bespoke digital platforms, I build systems designed for scale, speed, and seamless user interaction.',
             's1_items': [
                 'Bespoke Business & SME Apps',
                 'API & Microservice Architecture',
@@ -443,7 +448,7 @@ TRANSLATIONS = {
             ],
             's2_badge': '02 / Creative',
             's2_title': 'Art Direction & AI Visuals',
-            's2_desc': 'Generating photorealistic and conceptually impossible imagery through advanced diffusion models. We craft bespoke visual assets that elevate brand narratives beyond the constraints of traditional photography.',
+            's2_desc': 'Generating photorealistic and conceptually impossible imagery through advanced diffusion models. I craft bespoke visual assets that elevate brand narratives beyond the constraints of traditional photography.',
             's2_items': [
                 'Photorealistic Product Imagery',
                 'Brand Creative Direction',
@@ -486,13 +491,12 @@ TRANSLATIONS = {
         'about': {
             'kicker': 'Profile & Vision',
             'title': "I'm Azeez Ridwan.",
-            'role': 'Developer · AI Creative · Digital Architect',
-            'bio_1': 'I engineer digital experiences that live at the intersection of robust backend logic and striking visual design. I don’t just write code; I architect systems that scale and interfaces that demand attention.',
-            'bio_2': 'My approach is rooted in technical minimalism: removing the unnecessary to amplify the essential. Every line of Python, every HTMX interaction, and every generative video frame serves a deliberate structural purpose.',
-            'stat1_num': '5+',
-            'stat1_lbl': 'Years Dev Exp.',
-            'stat2_num': '10+',
-            'stat2_lbl': 'Key Projects',
+            'role': 'Full-Stack Developer · AI Creative',
+            'bio_1': 'I am a full-stack developer based in Abidjan. I design, build and launch websites and business applications with Django, FastAPI, HTMX, React and PostgreSQL.',
+            'bio_2': 'I support companies and non-profits from the first brief to VPS deployment, and I have launched my own platforms, Vozavi and Notre Mariage. I have also taught Python.',
+            'stat1_num': '2022',
+            'stat1_lbl': 'Developer since',
+            'stat2_lbl': 'Projects shown',
             'stat3_num': '100%',
             'stat3_lbl': 'Code & AI',
             'values': [
@@ -551,6 +555,86 @@ TRANSLATIONS = {
         }
     }
 }
+
+
+# Section « Parcours » : expériences, formation, langues et autres réalisations (source : CV).
+JOURNEY = {
+    'fr': {
+        'kicker': 'Parcours', 'title_1': 'Expériences', 'title_2': '& formation.',
+        'cv_btn': 'Télécharger mon CV',
+        'jobs': [
+            {'period': '2025 – Aujourd’hui', 'role': 'Développeur full-stack (freelance)', 'place': 'Abidjan',
+             'items': ['Conception, développement et mise en ligne de sites et d’applications métier : automobile, immobilier, associations.',
+                       'Cadrage du besoin, maquettes, développement, déploiement sur VPS et évolutions.',
+                       'Création et lancement de deux plateformes en ligne : Vozavi et Notre Mariage.']},
+            {'period': '2026 – 2027', 'role': 'Responsable Dev, Pôle Digital (engagement associatif)', 'place': 'UCIV Leadership, Abidjan',
+             'items': ['Direction de l’équipe dev, auprès du coordinateur général.',
+                       'Gestion de la page du programme sur uciv.org et des candidatures en ligne.',
+                       'Préparation des outils du réseau : annuaire des membres, suivi des universités, inscriptions en ligne.']},
+            {'period': 'Janv. 2023 – Oct. 2024', 'role': 'Développeur full-stack (freelance)', 'place': 'Cosit, Mali',
+             'items': ['Développement et maintenance de chatbots WhatsApp pour diverses structures administratives.',
+                       'Conception et optimisation d’applications web pour améliorer l’expérience utilisateur.']},
+            {'period': 'Mars 2022 – Nov. 2022', 'role': 'Formateur Python', 'place': 'Not a Number (NaN), Abidjan',
+             'items': ['Animation de formations Python pour débutants et avancés.',
+                       'Création de supports pédagogiques et d’exercices pratiques.',
+                       'Accompagnement des apprenants dans la réalisation de projets concrets.']},
+        ],
+        'education_title': 'Formation',
+        'education': [
+            ('2021 – 2022', 'Formation Python (certification)', 'Not a Number, Abidjan'),
+            ('2019 – 2020', 'BTS en informatique', 'Groupe CEFIAT, Abidjan'),
+            ('2017 – 2018', 'BAC D', 'Lycée Moderne 2 Abobo'),
+        ],
+        'languages_title': 'Langues',
+        'languages': ['Français : courant', 'Anglais : débutant, en progression'],
+        'others_title': 'Autres réalisations',
+        'others': [
+            ('Djona', 'Évolutions de la marketplace automobile djona.tech.', 'https://djona.tech'),
+            ('ETS-SL', 'Application web de gestion immobilière.', ''),
+            ('ONG ILCMEFV', 'Design, gestion des annonces, hébergement sur VPS avec Nginx et Gunicorn.', ''),
+            ('Serveur TCP Gateway (open source)', 'Serveur TCP évolutif avec FastAPI et AsyncIO : connexions multiples, redirection et filtrage des messages, protection contre les attaques par force brute.', ''),
+        ],
+    },
+    'en': {
+        'kicker': 'Experience', 'title_1': 'Work', 'title_2': '& education.',
+        'cv_btn': 'Download my CV (French)',
+        'jobs': [
+            {'period': '2025 – Present', 'role': 'Full-stack developer (freelance)', 'place': 'Abidjan',
+             'items': ['Design, development and launch of websites and business applications: automotive, real estate, non-profits.',
+                       'Scoping, mockups, development, VPS deployment and ongoing improvements.',
+                       'Created and launched two online platforms: Vozavi and Notre Mariage.']},
+            {'period': '2026 – 2027', 'role': 'Lead Developer, Digital Division (volunteer)', 'place': 'UCIV Leadership, Abidjan',
+             'items': ['Leading the development team, alongside the general coordinator.',
+                       'Managing the programme page on uciv.org and online applications.',
+                       'Preparing the network’s tools: member directory, university tracking, online registration.']},
+            {'period': 'Jan. 2023 – Oct. 2024', 'role': 'Full-stack developer (freelance)', 'place': 'Cosit, Mali',
+             'items': ['Development and maintenance of WhatsApp chatbots for various public administration bodies.',
+                       'Design and optimisation of web applications to improve the user experience.']},
+            {'period': 'March 2022 – Nov. 2022', 'role': 'Python instructor', 'place': 'Not a Number (NaN), Abidjan',
+             'items': ['Taught Python to beginners and advanced learners.',
+                       'Created teaching materials and hands-on exercises.',
+                       'Supported learners through real projects.']},
+        ],
+        'education_title': 'Education',
+        'education': [
+            ('2021 – 2022', 'Python training (certificate)', 'Not a Number, Abidjan'),
+            ('2019 – 2020', 'BTS in Computer Science (two-year degree)', 'Groupe CEFIAT, Abidjan'),
+            ('2017 – 2018', 'Baccalaureate, series D (science)', 'Lycée Moderne 2 Abobo'),
+        ],
+        'languages_title': 'Languages',
+        'languages': ['French: fluent', 'English: beginner, improving'],
+        'others_title': 'Other work',
+        'others': [
+            ('Djona', 'Improvements to the car marketplace djona.tech.', 'https://djona.tech'),
+            ('ETS-SL', 'Real estate management web application.', ''),
+            ('NGO ILCMEFV', 'Design, listings management, VPS hosting with Nginx and Gunicorn.', ''),
+            ('TCP Gateway server (open source)', 'Scalable TCP server built with FastAPI and AsyncIO: concurrent connections, message routing and filtering, brute-force protection.', ''),
+        ],
+    },
+}
+
+for _lang in ('fr', 'en'):
+    TRANSLATIONS[_lang]['journey'] = JOURNEY[_lang]
 
 
 def get_translation(lang_code='fr'):

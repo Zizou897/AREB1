@@ -503,3 +503,58 @@
   .ftr__dot::after { animation: none; }
   .ftr[data-js] .ftr__mark-svg text { transform: none; opacity: 1; transition: none; }
 }
+
+/* ============================================================
+   Parcours (#parcours) : expériences, formation, langues, autres réalisations.
+   Réutilise x-kicker / x-title / x-rows ; seules les colonnes changent.
+   ============================================================ */
+.jny__head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.jny-job { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.jny-job .jny-job__period { grid-row: auto; padding-top: 0; color: var(--cyan); }
+.jny-job__place { margin: 0.25rem 0 0; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
+.jny-job__items { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.jny-job__items li { position: relative; padding-left: 1.1rem; font-size: 0.92rem; line-height: 1.6; color: var(--ink-body); }
+.jny-job__items li::before { content: "—"; position: absolute; left: 0; color: var(--ink-mute); }
+@media (min-width: 768px) {
+  .jny-job { grid-template-columns: minmax(0, 10rem) minmax(0, 18rem) minmax(0, 1fr); gap: 0.5rem 1.75rem; align-items: start; }
+  .jny-job .jny-job__period { padding-top: 0.3rem; }
+}
+
+.jny__grid { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+@media (min-width: 1024px) { .jny__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4rem; } }
+.jny__subtitle { margin: 0 0 1.1rem; font-family: "Geist", sans-serif; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.015em; color: var(--ink); }
+
+.jny-edu { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.jny-edu__item { display: grid; gap: 0.2rem 1.5rem; padding: 1rem 0.75rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 640px) { .jny-edu__item { grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: baseline; } }
+.jny-edu__period { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
+.jny-edu__title { font-weight: 500; color: var(--ink); }
+.jny-edu__place { font-size: 0.88rem; color: var(--ink-body); }
+
+.jny-others { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.jny-others__link {
+  display: inline-flex; align-items: center; gap: 0.2rem; margin-left: 0.35rem;
+  font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink);
+  border-bottom: 1px solid var(--line-strong); transition: border-color 200ms;
+}
+.jny-others__link:hover { border-color: var(--ink); }
+.jny-others__link .material-symbols-outlined { font-size: 14px; }
+
+/* Bouton CV sous l'introduction de l'accueil */
+.ar-hero__cv { margin-top: 0.9rem; }
+
+/* Badge « En cours » (cartes et fenêtre projet) */
+.prj-status {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.25rem 0.6rem; border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(19, 19, 19, 0.8);
+  font-family: "JetBrains Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #fcd34d; backdrop-filter: blur(8px);
+}
+.prj-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fbbf24; }
+
+/* Compétences regroupées par famille (CV) */
+.stk-families { display: grid; gap: 1.25rem 2.5rem; }
+@media (min-width: 768px) { .stk-families { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .stk-families { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stk-family__name { margin: 0 0 0.6rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--cyan); }

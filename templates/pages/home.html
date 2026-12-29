@@ -14,7 +14,7 @@
       <div class="flex flex-col-reverse gap-1.5 px-5 py-10 sm:px-8 lg:px-10 text-center sm:text-left" data-reveal data-stagger="{{ forloop.counter0 }}">
         <dt class="font-mono text-xs uppercase tracking-wider text-on-surface-variant/80">{{ metric.label }}</dt>
         <dd class="font-headline text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tabular-nums leading-none">
-          <span data-counter>{{ metric.value }}</span><span class="text-white/40">{{ metric.suffix }}</span>
+          <span data-counter>{% if metric.count %}{{ projects_count }}{% else %}{{ metric.value }}{% endif %}</span><span class="text-white/40">{{ metric.suffix }}</span>
         </dd>
       </div>
       {% endfor %}
@@ -85,6 +85,9 @@
 <!-- ============================== SERVICES & CAPABILITIES ============================== -->
 {% include 'components/services_section.html' %}
 
+<!-- ============================== PARCOURS (EXPÉRIENCES & FORMATION) ============================== -->
+{% include 'components/journey_section.html' %}
+
 <!-- ============================== ABOUT & STUDIO PROFILE ============================== -->
 <section id="about" class="scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-background relative overflow-clip">
 
@@ -127,7 +130,7 @@
           </div>
           <div class="about-stats__item bento-card">
             <dt>{{ t.about.stat2_lbl }}</dt>
-            <dd data-counter>{{ t.about.stat2_num }}</dd>
+            <dd data-counter>{{ projects_count }}</dd>
           </div>
           <div class="about-stats__item about-stats__item--wide bento-card">
             <dt>{{ t.about.stat3_lbl }}</dt>
@@ -156,7 +159,7 @@
     </div>
 
     <!-- ============================== TÉMOIGNAGES (SOCIAL PROOF) ============================== -->
-    {% include 'components/testimonials_spotlight.html' %}
+    {% if testimonials %}{% include 'components/testimonials_spotlight.html' %}{% endif %}
 
   </div>
 </section>

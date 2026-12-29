@@ -15,9 +15,13 @@ from playwright.sync_api import sync_playwright
 OUTPUT_DIR = Path(__file__).parent / "static" / "img" / "projects"
 
 SITES = [
-    ("ctams", "https://www.ctams.net"),
-    ("monappligestion_online", "https://monapplidegestion.online"),
-    ("monappligestion_net", "https://monapplidegestion.net"),
+    ("vozavi", "https://vozavi.online"),
+    ("notremariage", "https://notremariage.fun"),
+    ("ctams", "https://ctams.net"),
+    ("gias", "https://monapplidegestion.online/auth/login/"),
+    ("uciv", "https://uciv.org"),
+    ("louhsira", "https://www.louhsira.com"),
+    ("lcyf", "https://yoruba.azeezridwan.tech"),
 ]
 
 DESKTOP = {"width": 1440, "height": 900}
