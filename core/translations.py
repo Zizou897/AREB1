@@ -557,10 +557,10 @@ TRANSLATIONS = {
 }
 
 
-# Section « Parcours » : expériences, formation, langues et autres réalisations (source : CV).
+# Section « Parcours » : expériences et langues (source : CV).
 JOURNEY = {
     'fr': {
-        'kicker': 'Parcours', 'title_1': 'Expériences', 'title_2': '& formation.',
+        'kicker': 'Parcours', 'title_1': 'Mon parcours', 'title_2': 'professionnel.',
         'cv_btn': 'Télécharger mon CV',
         'jobs': [
             {'period': '2025 – Aujourd’hui', 'role': 'Développeur full-stack (freelance)', 'place': 'Abidjan',
@@ -579,24 +579,11 @@ JOURNEY = {
                        'Création de supports pédagogiques et d’exercices pratiques.',
                        'Accompagnement des apprenants dans la réalisation de projets concrets.']},
         ],
-        'education_title': 'Formation',
-        'education': [
-            ('2021 – 2022', 'Formation Python (certification)', 'Not a Number, Abidjan'),
-            ('2019 – 2020', 'BTS en informatique', 'Groupe CEFIAT, Abidjan'),
-            ('2017 – 2018', 'BAC D', 'Lycée Moderne 2 Abobo'),
-        ],
         'languages_title': 'Langues',
         'languages': ['Français : courant', 'Anglais : débutant, en progression'],
-        'others_title': 'Autres réalisations',
-        'others': [
-            ('Djona', 'Évolutions de la marketplace automobile djona.tech.', 'https://djona.tech'),
-            ('ETS-SL', 'Application web de gestion immobilière.', ''),
-            ('ONG ILCMEFV', 'Design, gestion des annonces, hébergement sur VPS avec Nginx et Gunicorn.', ''),
-            ('Serveur TCP Gateway (open source)', 'Serveur TCP évolutif avec FastAPI et AsyncIO : connexions multiples, redirection et filtrage des messages, protection contre les attaques par force brute.', ''),
-        ],
     },
     'en': {
-        'kicker': 'Experience', 'title_1': 'Work', 'title_2': '& education.',
+        'kicker': 'Experience', 'title_1': 'My work', 'title_2': 'experience.',
         'cv_btn': 'Download my CV (French)',
         'jobs': [
             {'period': '2025 – Present', 'role': 'Full-stack developer (freelance)', 'place': 'Abidjan',
@@ -615,21 +602,8 @@ JOURNEY = {
                        'Created teaching materials and hands-on exercises.',
                        'Supported learners through real projects.']},
         ],
-        'education_title': 'Education',
-        'education': [
-            ('2021 – 2022', 'Python training (certificate)', 'Not a Number, Abidjan'),
-            ('2019 – 2020', 'BTS in Computer Science (two-year degree)', 'Groupe CEFIAT, Abidjan'),
-            ('2017 – 2018', 'Baccalaureate, series D (science)', 'Lycée Moderne 2 Abobo'),
-        ],
         'languages_title': 'Languages',
         'languages': ['French: fluent', 'English: beginner, improving'],
-        'others_title': 'Other work',
-        'others': [
-            ('Djona', 'Improvements to the car marketplace djona.tech.', 'https://djona.tech'),
-            ('ETS-SL', 'Real estate management web application.', ''),
-            ('NGO ILCMEFV', 'Design, listings management, VPS hosting with Nginx and Gunicorn.', ''),
-            ('TCP Gateway server (open source)', 'Scalable TCP server built with FastAPI and AsyncIO: concurrent connections, message routing and filtering, brute-force protection.', ''),
-        ],
     },
 }
 

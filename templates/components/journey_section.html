@@ -1,63 +1,47 @@
 {% comment %}
-  Parcours : expériences, formation, langues et autres réalisations (contenu du CV).
-  Mêmes gabarits que les autres sections : x-kicker, x-title, x-rows.
+  Parcours : expériences et langues (contenu du CV), dans un cadre unique.
+  Gauche : titre, langues, CV. Droite : timeline à rail vertical.
+  Réf. 21st : Experience Timeline 01 / 02 (shadcnui-blocks) pour le rail et la hiérarchie poste → lieu · dates → texte ;
+  Timeline (robertlib) pour la densité compacte et les nœuds discrets.
 {% endcomment %}
 {% with j=t.journey %}
 <section id="parcours" class="jny scroll-mt-24 py-20 lg:py-32 border-t border-white/5 bg-background">
   <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="jny-frame" data-reveal>
 
-    <header class="jny__head" data-reveal>
-      <p class="x-kicker"><span>//</span> {{ j.kicker }}</p>
-      <h2 class="x-title x-title--long">{{ j.title_1 }} <span class="x-outline">{{ j.title_2 }}</span></h2>
-      {% if cv_url %}
-      <div class="x-meta">
-        <a href="{{ cv_url }}" class="x-link" download data-magnetic="0.2">
+      <header class="jny-frame__side">
+        <p class="x-kicker"><span>//</span> {{ j.kicker }}</p>
+        <h2 class="jny-frame__title">{{ j.title_1 }} <span class="x-outline">{{ j.title_2 }}</span></h2>
+
+        <div class="jny-frame__langs">
+          <p class="jny-frame__label">{{ j.languages_title }}</p>
+          <ul class="jny-frame__lang-list">
+            {% for lang in j.languages %}<li>{{ lang }}</li>{% endfor %}
+          </ul>
+        </div>
+
+        {% if cv_url %}
+        <a href="{{ cv_url }}" class="x-link jny-frame__cv" download data-magnetic="0.2">
           {{ j.cv_btn }} <span class="material-symbols-outlined" aria-hidden="true">download</span>
         </a>
-      </div>
-      {% endif %}
-    </header>
+        {% endif %}
+      </header>
 
-    {# ---------- Expériences ---------- #}
-    <ol class="x-rows jny__jobs" data-reveal>
-      {% for job in j.jobs %}
-      <li class="x-row jny-job">
-        <span class="x-row__num jny-job__period">{{ job.period }}</span>
-        <div class="jny-job__who">
-          <h3 class="x-row__title">{{ job.role }}</h3>
-          <p class="jny-job__place">{{ job.place }}</p>
-        </div>
-        <ul class="jny-job__items">
-          {% for item in job.items %}<li>{{ item }}</li>{% endfor %}
-        </ul>
-      </li>
-      {% endfor %}
-    </ol>
+      <ol class="jny-line">
+        {% for job in j.jobs %}
+        <li class="jny-step{% if forloop.first %} is-current{% endif %}">
+          <span class="jny-step__node" aria-hidden="true"></span>
+          <p class="jny-step__period">{{ job.period }}</p>
+          <h3 class="jny-step__role">{{ job.role }}</h3>
+          <p class="jny-step__place">{{ job.place }}</p>
+          <ul class="jny-step__items">
+            {% for item in job.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+      </ol>
 
-    {# ---------- Formation & langues ---------- #}
-    <div class="jny__grid" data-reveal>
-      <div>
-        <h3 class="jny__subtitle">{{ j.education_title }}</h3>
-        <ol class="jny-edu">
-          {% for period, title, place in j.education %}
-          <li class="jny-edu__item">
-            <span class="jny-edu__period">{{ period }}</span>
-            <span class="jny-edu__title">{{ title }}</span>
-            <span class="jny-edu__place">{{ place }}</span>
-          </li>
-          {% endfor %}
-        </ol>
-      </div>
-      <div>
-        <h3 class="jny__subtitle">{{ j.languages_title }}</h3>
-        <ul class="x-chips">
-          {% for lang in j.languages %}<li>{{ lang }}</li>{% endfor %}
-        </ul>
-      </div>
     </div>
-
-    {% include 'components/other_work.html' %}
-
   </div>
 </section>
 {% endwith %}

@@ -73,6 +73,7 @@ class DataMigrationTests(TestCase):
         for _ in range(2):
             _migration('projects', '0006_update_projects_from_cv').update_projects(global_apps, None)
             _migration('core', '0004_cv_skills_and_email').apply(global_apps, None)
+            _migration('core', '0005_ai_tools_skills').add_ai_tools(global_apps, None)
             _migration('testimonials', '0003_remove_placeholder_testimonials').remove_placeholders(global_apps, None)
         after = (Project.objects.count(), Skill.objects.count(), Testimonial.objects.count())
         self.assertEqual(before, after)
@@ -83,6 +84,8 @@ class DataMigrationTests(TestCase):
         families = set(Skill.objects.filter(category='dev').values_list('detail', flat=True))
         self.assertEqual(families, {'Back-end', 'Front-end', 'Base de données', 'DevOps', 'IA'})
         self.assertFalse(Skill.objects.filter(name='Higgfield').exists())
+        ai = list(Skill.objects.filter(category='dev', detail='IA').values_list('name', flat=True))
+        self.assertEqual(ai, ['Claude Code', 'Codex', 'Google Antigravity'])
         self.assertEqual(SiteSettings.load().email, 'areb.dev10@gmail.com')
         self.assertFalse(Testimonial.objects.filter(author_name='Client à renseigner').exists())
 
@@ -116,9 +119,10 @@ class PageTests(TestCase):
         self.assertIn('Cosit, Mali', fr)
         en = self.client.get('/en/').content.decode()
         self.assertIn('#parcours">Experience</a>', en)
-        projects = self.client.get('/projects/').content.decode()
-        self.assertIn('Autres réalisations', projects)
-        self.assertIn('djona.tech', projects)
+        # Formation et Autres réalisations ont été retirées à la demande d'Azeez.
+        self.assertNotIn('Lycée Moderne', fr)
+        self.assertNotIn('Autres réalisations', fr)
+        self.assertNotIn('Autres réalisations', self.client.get('/projects/').content.decode())
 
     def test_testimonials_hidden_when_empty(self):
         Testimonial.objects.all().delete()

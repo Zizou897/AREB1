@@ -505,40 +505,64 @@
 }
 
 /* ============================================================
-   Parcours (#parcours) : expériences, formation, langues, autres réalisations.
-   Réutilise x-kicker / x-title / x-rows ; seules les colonnes changent.
+   Parcours (#parcours) : un cadre unique, titre + langues à gauche, timeline à droite.
+   Réf. 21st : Experience Timeline 01/02 (shadcnui-blocks), Timeline (robertlib).
    ============================================================ */
-.jny__head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.jny-job { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-.jny-job .jny-job__period { grid-row: auto; padding-top: 0; color: var(--cyan); }
-.jny-job__place { margin: 0.25rem 0 0; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
-.jny-job__items { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.jny-job__items li { position: relative; padding-left: 1.1rem; font-size: 0.92rem; line-height: 1.6; color: var(--ink-body); }
-.jny-job__items li::before { content: "—"; position: absolute; left: 0; color: var(--ink-mute); }
-@media (min-width: 768px) {
-  .jny-job { grid-template-columns: minmax(0, 10rem) minmax(0, 18rem) minmax(0, 1fr); gap: 0.5rem 1.75rem; align-items: start; }
-  .jny-job .jny-job__period { padding-top: 0.3rem; }
+.jny-frame {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface-container-low);
 }
-
-.jny__grid { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
-@media (min-width: 1024px) { .jny__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4rem; } }
-.jny__subtitle { margin: 0 0 1.1rem; font-family: "Geist", sans-serif; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.015em; color: var(--ink); }
-
-.jny-edu { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.jny-edu__item { display: grid; gap: 0.2rem 1.5rem; padding: 1rem 0.75rem; border-bottom: 1px solid var(--line); }
-@media (min-width: 640px) { .jny-edu__item { grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: baseline; } }
-.jny-edu__period { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-mute); }
-.jny-edu__title { font-weight: 500; color: var(--ink); }
-.jny-edu__place { font-size: 0.88rem; color: var(--ink-body); }
-
-.jny-others { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.jny-others__link {
-  display: inline-flex; align-items: center; gap: 0.2rem; margin-left: 0.35rem;
-  font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink);
-  border-bottom: 1px solid var(--line-strong); transition: border-color 200ms;
+@media (min-width: 1024px) {
+  .jny-frame { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 4.5rem; }
+  .jny-frame__side { position: sticky; top: 7.5rem; align-self: start; }
 }
-.jny-others__link:hover { border-color: var(--ink); }
-.jny-others__link .material-symbols-outlined { font-size: 14px; }
+.jny-frame__title {
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.jny-frame__title .x-outline { -webkit-text-stroke-width: 1px; }
+.jny-frame__langs { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.jny-frame__label { margin: 0 0 0.75rem; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-mute); }
+.jny-frame__lang-list { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--ink-body); }
+.jny-frame__cv { margin-top: 1.75rem; }
+
+/* Timeline : rail fin, nœuds discrets, poste → lieu · dates → texte */
+.jny-line { position: relative; margin: 0; padding: 0 0 0 1.75rem; list-style: none; }
+.jny-line::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem; top: 0.5rem; bottom: 0.5rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--line-strong), var(--line) 85%, transparent);
+}
+.jny-step { position: relative; padding-bottom: 2.25rem; }
+.jny-step:last-child { padding-bottom: 0; }
+.jny-step__node {
+  position: absolute;
+  left: calc(-1.75rem + 0.3rem - 4.5px); top: 0.3rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-container-low);
+}
+.jny-step.is-current .jny-step__node { border-color: var(--cyan); background: var(--cyan); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12); }
+.jny-step__period { margin: 0; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-mute); }
+.jny-step.is-current .jny-step__period { color: var(--cyan); }
+.jny-step__role { margin: 0.4rem 0 0; font-family: "Geist", sans-serif; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em; color: var(--ink); }
+.jny-step__place { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--ink-mute); }
+.jny-step__items { display: grid; gap: 0.35rem; margin: 0.85rem 0 0; padding: 0; list-style: none; }
+.jny-step__items li { position: relative; padding-left: 0.95rem; font-size: 0.9rem; line-height: 1.6; color: var(--ink-body); }
+.jny-step__items li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 4px; height: 1px; background: var(--ink-mute); }
 
 /* Bouton CV sous l'introduction de l'accueil */
 .ar-hero__cv { margin-top: 0.9rem; }
