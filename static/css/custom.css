@@ -540,31 +540,30 @@ input:focus, textarea:focus, select:focus {
 
 .fx-word { display: inline-block; will-change: transform, opacity; }
 
-/* Pile de cartes projet : desktop uniquement, mobile garde la grille */
+/* Pile de cartes (projets + services) : même effet sur téléphone, tablette et desktop.
+   --deck-top est posé par motion-fx.js pour les cartes plus hautes que l'écran. */
+.stack-deck { grid-template-columns: 1fr !important; padding-bottom: 2.5rem; }
+.stack-deck > article,
+.services-deck > .bento-card {
+  position: sticky;
+  top: var(--deck-top, calc(5.75rem + var(--deck-i, 0) * 0.75rem));
+  transform-origin: 50% 0;
+  will-change: transform, filter;
+}
+[data-stack-deck] > :nth-child(1) { --deck-i: 0; }
+[data-stack-deck] > :nth-child(2) { --deck-i: 1; }
+[data-stack-deck] > :nth-child(3) { --deck-i: 2; }
+[data-stack-deck] > :nth-child(4) { --deck-i: 3; }
+[data-stack-deck] > :nth-child(5) { --deck-i: 4; }
+[data-stack-deck] > :nth-child(6) { --deck-i: 5; }
+[data-stack-deck] > :nth-child(7) { --deck-i: 6; }
+[data-stack-deck] > :nth-child(8) { --deck-i: 7; }
+
 @media (min-width: 1024px) {
-  .stack-deck { grid-template-columns: 1fr !important; gap: 2.5rem !important; padding-bottom: 4rem; }
-  .stack-deck > article {
-    position: sticky;
-    flex-direction: row !important;
-    min-height: 26rem;
-    transform-origin: 50% 0;
-    will-change: transform, filter;
-    top: calc(6.5rem + var(--deck-i, 0) * 1.1rem);
-  }
-  [data-stack-deck] > :nth-child(1) { --deck-i: 0; }
-  [data-stack-deck] > :nth-child(2) { --deck-i: 1; }
-  [data-stack-deck] > :nth-child(3) { --deck-i: 2; }
-  [data-stack-deck] > :nth-child(4) { --deck-i: 3; }
-  [data-stack-deck] > :nth-child(5) { --deck-i: 4; }
-  [data-stack-deck] > :nth-child(6) { --deck-i: 5; }
-  [data-stack-deck] > :nth-child(7) { --deck-i: 6; }
-  [data-stack-deck] > :nth-child(8) { --deck-i: 7; }
-  .services-deck > .bento-card {
-    position: sticky;
-    top: calc(6.5rem + var(--deck-i, 0) * 1.1rem);
-    transform-origin: 50% 0;
-    will-change: transform, filter;
-  }
+  .stack-deck { gap: 2.5rem !important; padding-bottom: 4rem; }
+  .stack-deck > article,
+  .services-deck > .bento-card { top: var(--deck-top, calc(6.5rem + var(--deck-i, 0) * 1.1rem)); }
+  .stack-deck > article { flex-direction: row !important; min-height: 26rem; }
   .stack-deck > article .project-thumb {
     width: 58% !important;
     flex: none;

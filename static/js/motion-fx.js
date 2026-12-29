@@ -124,22 +124,39 @@
     });
   }
 
+  /* Cartes plus hautes que l'écran (services sur téléphone) : on les colle par le bas
+     (top négatif) pour qu'elles défilent entièrement avant d'être recouvertes. */
+  function fitDeckTops(decks) {
+    var vh = window.innerHeight;
+    decks.forEach(function (deck) {
+      Array.prototype.forEach.call(deck.children, function (card) {
+        card.style.removeProperty('--deck-top');
+        var top = parseFloat(getComputedStyle(card).top) || 0;
+        var h = card.offsetHeight;
+        if (h + top > vh - 16) card.style.setProperty('--deck-top', (vh - h - 16) + 'px');
+      });
+    });
+  }
+
   function setupDeck() {
     var decks = document.querySelectorAll('[data-stack-deck]');
     if (!decks.length) return;
-    var mq = window.matchMedia('(min-width: 1024px)');
+    var lg = window.matchMedia('(min-width: 1024px)');
+    var lastWidth = window.innerWidth;
 
     function build() {
       teardownDeck();
-      if (!mq.matches) return;
+      fitDeckTops(decks);
       decks.forEach(function (deck) {
         var cards = Array.prototype.slice.call(deck.children);
+        // Même effet partout ; recul un peu plus doux sur petit écran.
+        var depth = lg.matches ? 0.05 : 0.04;
         cards.forEach(function (card, i) {
           var next = cards[i + 1];
           if (!next) return;
           deckStops.push(scroll(
             animate(card, {
-              transform: ['scale(1)', 'scale(' + (0.95 - i * 0.005) + ')'],
+              transform: ['scale(1)', 'scale(' + (1 - depth - i * 0.005) + ')'],
               filter: ['brightness(1)', 'brightness(0.5)']
             }, { ease: 'linear' }),
             { target: next, offset: ['start end', 'start start'] }
@@ -149,7 +166,14 @@
     }
 
     build();
-    if (mq.addEventListener) mq.addEventListener('change', build);
+    if (lg.addEventListener) lg.addEventListener('change', build);
+    // Recalcule si la largeur change (rotation) ; ignore la barre d'adresse mobile qui ne change que la hauteur.
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      build();
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitDeckTops(decks); });
   }
 
   /* ---------- Bandeau technos : la vitesse suit celle du scroll ---------- */
